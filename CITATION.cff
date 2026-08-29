@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you build on this site or its code, please cite."
+title: "Mordecai-web: agricultural data site"
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nick
+version: "1.0.0"
+date-released: "2026-08-29"
+license: MIT

@@ -1,0 +1,19 @@
+# Mordecai-web — source for mordecai.heterodata.org (agriculture.heterodata.org)
+
+Source for **[mordecai.heterodata.org (agriculture.heterodata.org)](https://mordecai.heterodata.org)** — the agriculture site: five-crop price cycles and long-run commodity series. FastAPI app + Dockerfile + compose; the generated data
+package mounts read-only (never ETL on the host). Health endpoint is **count-bearing** — a bare
+200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
+missing.
+
+## Run locally
+
+```
+# data package from the site's downloads page -> ./data/Mordecai_Web_v1.0.0
+echo 'MORDECAI_DATA_DIR=$PWD/data/Mordecai_Web_v1.0.0' > .env
+docker compose up -d --build
+curl localhost:8102/healthz   # expect: package=mounted series=... (counts, not just 200)
+```
+
+Tests: `python -m pytest tests/ -q` (no data mount needed for the structure suite).
+
+License: MIT. See LICENSE. Citation: CITATION.cff.

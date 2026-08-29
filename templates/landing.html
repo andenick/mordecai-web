@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Mordecai — Agriculture: Crops, Commodities, Farm Income &amp; Trade · agriculture.heterodata.org{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-hero">
+  <h1>Mordecai — Agriculture: Crops, Commodities, Farm Income &amp; Trade</h1>
+  <p class="ark-lede">US and world agriculture, measured as an economic system. Mordecai assembles {{ meta.counts.series_shipped }} series — {{ "{:,}".format(meta.counts.observations_total) }} observations — across {{ meta.counts.categories_shipped }} domains: crop yields, livestock, world production, agricultural trade, farm income, productivity, subsidies and commodity prices. Every series comes from a named public statistical source, and every file is downloadable as published.</p>
+</section>
+
+{# Research Triad, server-rendered from this site's ecosystem `cdf` block
+   (adapters/jinja_triad.html.j2). Visible with no JavaScript, above the fold:
+   a visitor who wants the data and the code and nothing else is a first-class
+   user (CODE_DATA_FIRST_STANDARD.md §B1.1). #}
+{% include "_shared/adapters/jinja_triad.html.j2" %}
+
+<section class="ark-wrap ark-grid">
+  <a class="ark-card" href="/explore"><h3>Explore →</h3><p>The commodity price-cycle explorer — Pink Sheet monthly prices for maize, wheat, rice, soybeans and cotton ({{ meta.by_id['D800'].first_observation }}–{{ meta.by_id['D800'].last_real_observation }}) charted together so the boom-bust cycles are visible at a glance — then {{ meta.counts.series_chartable }} of the {{ meta.counts.series_shipped }} series, chartable straight from their files.</p></a>
+  <a class="ark-card" href="/data"><h3>Data →</h3><p>Every series as CSV, XLSX and Parquet, with a {{ meta.counts.data_dictionary_rows }}-row data dictionary and a per-series provenance record. One bundle for everything.</p></a>
+  <a class="ark-card" href="/methodology"><h3>Methodology →</h3><p>Where each number comes from, how far it really runs, the {{ meta.counts.known_gaps_total }} named known gaps, and the two build disclosures (the Pink Sheet date-parse fix and the TFP rebase) — stated rather than smoothed over.</p></a>
+</section>
+
+<section class="ark-wrap ark-prose" id="domains">
+  <h2>The {{ meta.counts.categories_shipped }} domains</h2>
+  <p>Each domain is one registry category of the Mordecai data estate: {{ "{:,}".format(meta.counts.observations_total) }} measured rows in total, re-measured from the shipped files at build time. Every domain has its own page listing its series, its sources and its units.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-domains">
+  <table data-arktable class="ark-table">
+    <caption id="cap-domains">Domain directory — read from <code>WEB_MANIFEST.json</code></caption>
+    <thead><tr><th scope="col">Domain</th><th scope="col">Series</th><th scope="col">Original source</th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr>
+        <td data-label="Domain"><a href="/domain/{{ c.key }}"><strong>{{ c.display }}</strong></a></td>
+        <td data-label="Series">{{ c.series_count }}</td>
+        <td data-label="Original source">{{ c.authority }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="ark-fineprint">{{ meta.counts.categories_registered }} categories are registered in the registry of record; {{ meta.counts.categories_shipped }} shipped series at this build. The rest are named as known gaps on <a href="/methodology">Methodology</a> — never as empty series pages.</p>
+
+  <h2>What the record says</h2>
+  <ul>
+    <li><strong>Commodity prices.</strong> World Bank Pink Sheet monthly nominal prices from {{ meta.by_id['D800'].first_observation }}-01 to {{ meta.by_id['D800'].last_real_observation }} for maize, wheat, rice, soybeans, soybean oil, sugar, coffee, cotton, banana and beef (<code>D800</code>–<code>D809</code>) — the series behind the <a href="/explore">price-cycle explorer</a>.</li>
+    <li><strong>US crops.</strong> NASS national acreage, production and yield for corn, cotton, hay, rice, soybeans and wheat, the yield record reaching back to {{ meta.coverage.first_observation }} (<code>D001</code> and following).</li>
+    <li><strong>World production and trade.</strong> FAOSTAT country-level yields, production and trade, and UN Comtrade bilateral agricultural flows (<code>D400</code>–<code>D410</code>, <code>D900</code>–<code>D903</code>).</li>
+    <li><strong>The farm economy.</strong> ERS farm income (national and state) and productivity, and the EWG farm-subsidy aggregates — supply response, income and policy in the same place (<code>D500</code>–<code>D753</code>).</li>
+  </ul>
+  <p class="ark-fineprint">An <a href="{{ hub_url }}">Arcanum Research</a> project · every value traces to a published source; no synthetic or estimated data. Named for <a href="/about">Mordecai Ezekiel</a>.</p>
+</section>
+{% endblock %}

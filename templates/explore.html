@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Explore — Mordecai{% endblock %}
+{% block head %}
+  <script src="/static/_shared/plotly.min.js"></script>
+  <script src="/static/_shared/ark-plotly.js"></script>
+  <script src="/static/_shared/ark-downloads.js"></script>
+{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>Explore</h1>
+  <p class="ark-lede">The flagship first: the commodity price-cycle explorer — Pink Sheet monthly prices for the major crops, charted together. Then {{ meta.counts.series_chartable }} of the {{ meta.counts.series_shipped }} shipped series, drawn straight from their files, grouped by domain. Nothing here is smoothed, interpolated or rebased — a chart shows the rows that are in the CSV, and where a panel is too large to draw every line the chart says so.</p>
+
+  {# ── North-star artifact (SITE_SPEC): the major-crop price-cycle frame ────
+     The five crop series are cited server-side so the frame is meaningful
+     before any JavaScript runs; the traces hydrate from /api/northstar,
+     which reads the same chopped files the explorer serves. Grains share
+     the left axis (usd_per_metric_ton); cotton rides the right axis in its
+     own verbatim unit (usd_per_kg) — no series is converted to force one
+     axis. #}
+  <section id="ark-northstar" aria-labelledby="ark-ns-h">
+    <h2 id="ark-ns-h">The cobweb frame — five crops, one price cycle</h2>
+    {% set ns_order = ['maize', 'wheat', 'rice', 'soybeans', 'cotton'] %}
+    {% set ns_present = [] %}
+    {% for c in ns_order %}{% if northstar.get(c) %}{% set _ = ns_present.append(c) %}{% endif %}{% endfor %}
+    {% if ns_present|length == 5 %}
+    <p class="ark-fineprint">{% for c in ns_order %}<strong>{{ northstar[c].display_name }}</strong> ({{ northstar[c].units }}, {{ northstar[c].first_observation }}-01–{{ northstar[c].last_real_observation }}){% if not loop.last %} · {% endif %}{% endfor %} — monthly nominal prices from the World Bank Pink Sheet. The 1970s grain shocks, the 2008 spike and the 2012 drought are the same events Ezekiel's cobweb theorem formalized: supply responds to the price a season late, and the price swings back.</p>
+    {% else %}
+    <p class="ark-note">The flagship set is incomplete in this deployment's package — present: {{ ns_present|join(', ') }}.</p>
+    {% endif %}
+    <div id="ark-ns-chart" style="width:100%;height:540px;"></div>
+    <div id="ark-ns-note" class="ark-fineprint"></div>
+    {% if ns_present %}
+    <p class="ark-btn-group">
+      {% for c in ns_order %}{% if northstar.get(c) %}
+      <a class="ark-btn ark-btn-outline" href="/downloads/series/{{ northstar[c].series_id }}.csv">{{ c | capitalize }} CSV ({{ northstar[c].series_id }})</a>
+      {% endif %}{% endfor %}
+      <a class="ark-btn ark-btn-outline" href="/domain/wb_commodities">World Commodity Prices domain</a>
+    </p>
+    {% endif %}
+  </section>
+
+  <h2>All chartable series</h2>
+  <div class="ark-explore-controls">
+    <label for="ark-cat">Domain</label>
+    <select id="ark-cat"><option value="">Loading…</option></select>
+    <label for="ark-series">Series</label>
+    <select id="ark-series" disabled><option value="">—</option></select>
+  </div>
+
+  <div id="ark-series-meta" class="ark-fineprint"></div>
+  <div id="ark-chart" style="width:100%;height:520px;"></div>
+  <div id="ark-cap-note" class="ark-fineprint"></div>
+
+  <div class="ark-provenance" id="ark-prov" hidden>
+    <h3>This series</h3>
+    <dl>
+      <dt>Source</dt><dd id="ark-prov-source">—</dd>
+      <dt>Units</dt><dd id="ark-prov-units">—</dd>
+      <dt>Frequency</dt><dd id="ark-prov-freq">—</dd>
+      <dt>Last real observation</dt><dd id="ark-prov-live">—</dd>
+      <dt>Rows in the file</dt><dd id="ark-prov-rows">—</dd>
+    </dl>
+    <div id="ark-prov-dl" class="ark-btn-group"></div>
+  </div>
+
+  <noscript><p>The interactive explorer needs JavaScript. Every series is downloadable as CSV, XLSX and Parquet from <a href="/data">Data</a>, and the whole set is one bundle.</p></noscript>
+</section>
+
+<script>
+(function () {
+  var catSel = document.getElementById('ark-cat');
+  var serSel = document.getElementById('ark-series');
+  var metaEl = document.getElementById('ark-series-meta');
+  var capEl = document.getElementById('ark-cap-note');
+  var prov = document.getElementById('ark-prov');
+  var catalog = {};
+  var current = null;
+  var DEFAULT_SID = {{ default_sid | tojson }};
+
+  function nice(s) { return String(s || '').replace(/_/g, ' '); }
+
+  // ── North-star frame: grain crops (left axis) + cotton (right axis) ──────
+  fetch('/api/northstar').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.available) {
+      document.getElementById('ark-ns-note').textContent =
+        'Flagship data unavailable: ' + (j.error || 'package not mounted');
+      return;
+    }
+    var traces = [];
+    j.crops.forEach(function (c) {
+      var right = c.axis === 'right';
+      c.traces.forEach(function (t) {
+        traces.push({ name: c.commodity.charAt(0).toUpperCase() + c.commodity.slice(1) +
+                                 ' (' + c.unit + ')',
+                       x: t.x, y: t.y, type: 'scatter', mode: 'lines',
+                       opacity: right ? 1 : 0.85,
+                       line: { width: right ? 2.5 : 1.6 },
+                       xaxis: 'x', yaxis: right ? 'y2' : 'y' });
+      });
+    });
+    var layout = {
+      xaxis: { title: j.crops.length ? j.crops[0].x_label : 'Month' },
+      yaxis: { title: j.left_unit },
+      legend: { orientation: 'h', x: 0, y: -0.18 },
+      showlegend: true
+    };
+    if (j.right_units && j.right_units.length) {
+      layout.yaxis2 = { title: j.right_units.join(', '), overlaying: 'y', side: 'right' };
+      layout.margin = { l: 70, r: 70, t: 16, b: 44 };
+    } else {
+      layout.margin = { l: 70, r: 20, t: 16, b: 44 };
+    }
+    if (window.ArkPlotly && ArkPlotly.plot) {
+      ArkPlotly.plot('ark-ns-chart', traces, layout, { filename: 'mordecai_northstar_crop_prices' });
+    } else {
+      Plotly.newPlot('ark-ns-chart', traces, layout,
+                    { responsive: true, displaylogo: false });
+    }
+    var note = j.units_note + '.';
+    if (j.missing && j.missing.length) {
+      note += ' Not in this package: ' + j.missing.join(', ') + '.';
+    }
+    document.getElementById('ark-ns-note').textContent = note;
+  }).catch(function () {
+    document.getElementById('ark-ns-note').textContent = 'Could not load the flagship frame.';
+  });
+
+  // ── Full chartable catalogue ──────────────────────────────────────────────
+  fetch('/api/series-list').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.available) { catSel.innerHTML = '<option value="">catalogue unavailable</option>'; return; }
+    catalog = j.by_category || {};
+    var keys = Object.keys(catalog).sort();
+    catSel.innerHTML = '<option value="">— choose a domain —</option>' +
+      keys.map(function (c) { return '<option value="' + c + '">' + c + ' (' + catalog[c].length + ')</option>'; }).join('');
+    // D5 default-chart-on-load: land on a real chart, never an empty frame.
+    // DEFAULT_SID is rendered server-side from the manifest, so it can only ever
+    // name a series that exists and is chartable.
+    if (DEFAULT_SID) {
+      var fam = null;
+      keys.forEach(function (c) {
+        if (catalog[c].some(function (s) { return s.sid === DEFAULT_SID; })) fam = c;
+      });
+      if (fam) {
+        catSel.value = fam; catSel.onchange();
+        serSel.value = DEFAULT_SID;
+        load(DEFAULT_SID, null);
+      }
+    }
+  }).catch(function () { catSel.innerHTML = '<option value="">catalogue unavailable</option>'; });
+
+  catSel.onchange = function () {
+    var list = catalog[catSel.value] || [];
+    serSel.disabled = !list.length;
+    serSel.innerHTML = '<option value="">— choose a series —</option>' + list.map(function (s) {
+      // A series that cannot be charted is still listed, and says why in its own label.
+      var span = s.start ? (s.start + '–' + s.end) : s.kind.replace('_', ' ');
+      return '<option value="' + s.sid + '">' + s.title + ' (' + span + ')</option>';
+    }).join('');
+  };
+
+  function draw(d) {
+    var traces = d.traces.map(function (t) {
+      return { name: t.name, x: t.x, y: t.y, type: 'scatter', mode: 'lines' };
+    });
+    var layout = { xaxis: { title: d.x_label }, yaxis: { title: d.y_label },
+                   margin: { l: 70, r: 20, t: 16, b: 44 },
+                   legend: { orientation: 'h', x: 0, y: -0.18 }, showlegend: traces.length > 1 };
+    if (window.ArkPlotly && ArkPlotly.plot) {
+      ArkPlotly.plot('ark-chart', traces, layout, { filename: 'mordecai_' + d.sid });
+    } else {
+      Plotly.newPlot('ark-chart', traces, layout, { responsive: true, displaylogo: false });
+    }
+  }
+
+  function load(sid, measure) {
+    metaEl.textContent = 'Loading…'; capEl.textContent = ''; prov.hidden = true;
+    var url = '/api/series/' + encodeURIComponent(sid) + (measure ? '?measure=' + encodeURIComponent(measure) : '');
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      current = d;
+      document.getElementById('ark-prov-source').textContent = d.source || '—';
+      document.getElementById('ark-prov-units').textContent = d.unit || 'not recorded';
+      document.getElementById('ark-prov-freq').textContent = d.frequency || '—';
+      document.getElementById('ark-prov-live').textContent =
+        d.end ? d.end : 'no observation in the file';
+      document.getElementById('ark-prov-rows').textContent = d.n_rows.toLocaleString();
+      var dl = document.getElementById('ark-prov-dl');
+      dl.innerHTML = '';
+      if (window.ArkDownloads) {
+        dl.appendChild(ArkDownloads.buttons({ csv: d.downloads.csv, xlsx: d.downloads.xlsx, parquet: d.downloads.parquet }));
+      } else {
+        dl.innerHTML = '<a href="' + d.downloads.csv + '">CSV</a> · <a href="' + d.downloads.xlsx + '">XLSX</a> · <a href="' + d.downloads.parquet + '">Parquet</a>';
+      }
+      prov.hidden = false;
+
+      if (!d.traces.length) {
+        // Honest empty state: say WHY, never draw an empty axis that reads as a flat line.
+        Plotly.purge('ark-chart');
+        document.getElementById('ark-chart').innerHTML =
+          '<p class="ark-note"><strong>' + d.title + '</strong> — ' + d.no_chart_reason + '</p>';
+        metaEl.innerHTML = '<strong>' + d.title + '</strong> — ' + d.category + ' · ' + (d.unit || 'no unit recorded');
+        return;
+      }
+
+      metaEl.innerHTML = '<strong>' + d.title + '</strong> — ' + d.category + ' · ' +
+        (d.unit || 'no unit recorded') + ' · ' + d.n_points.toLocaleString() + ' rows' +
+        (d.end ? ' · through ' + d.end : '');
+      capEl.textContent = d.capped_note || '';
+      draw(d);
+    }).catch(function () { metaEl.textContent = 'Could not load ' + sid + '.'; });
+  }
+
+  serSel.onchange = function () { if (serSel.value) load(serSel.value, null); };
+})();
+</script>
+{% endblock %}

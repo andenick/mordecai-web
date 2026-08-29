@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Methodology — Mordecai{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>Methodology</h1>
+  <p class="ark-lede">Where each number comes from, how far it really runs, and what is not here. Every claim on this page can be checked against a file named on it.</p>
+
+  <h2>What Mordecai is</h2>
+  <p>Mordecai measures US and world agriculture as an economic system — crop yields, commodity price cycles, farm income, subsidies and agricultural trade — from named public statistical sources ({{ meta.sources | length }} distinct authorities at this build: {{ meta.sources | join(', ') }}). It is an aggregation-and-harmonization pipeline (Anu Framework v12.2 / AnuData v1.0), not a modeling or advisory product: no series on this site is extended, smoothed or forecast by us, and the proxy-honesty block of the manifest records that no shipped series is proxy-flagged at this registry.</p>
+
+  <h2>Pipeline, in one paragraph</h2>
+  <p>Each of the {{ meta.counts.categories_shipped }} domains is a registry category of the Mordecai data estate, built by named loaders (L01 NASS crops … L09 Pink Sheet) from the original authorities, harmonized into AnuData panels, and chopped by the web package step (<code>build_web_package.py</code>) into per-series CSV/Parquet/XLSX slices with every row count, coverage endpoint and liveness date RE-MEASURED from the shipped files — never copied from the registry, which the manifest itself notes is stale for several series. The build asserted the package both ways against the disk. The validators block is honest about what ran: <em>{{ meta.validators.V01_schema }}</em>, <em>{{ meta.validators.V02_cross_source }}</em>; the ledger score is quoted from the Anu ledger ({{ meta.validators.ledger_health | replace("the build ledger, ", "") }}). Per-series provenance — publisher, retrieval channel, build step — ships in <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>.</p>
+
+  <h2>Domains and their state</h2>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-domains">
+  <table data-arktable class="ark-table">
+    <caption id="cap-domains">Domain directory</caption>
+    <thead><tr><th scope="col">Domain</th><th scope="col">Registry category</th><th scope="col">Series</th><th scope="col">Original source</th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr>
+        <td data-label="Domain"><a href="/domain/{{ c.key }}">{{ c.display }}</a></td>
+        <td data-label="Registry category"><code>{{ c.key }}</code></td>
+        <td data-label="Series">{{ c.series_count }}</td>
+        <td data-label="Original source">{{ c.authority }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The two build disclosures</h2>
+  <p>The package build records two per-series construction notes that a reader of this data should know. Both are carried below verbatim from the package's own provenance record — the transform, its factor, and where it is documented. Nothing is paraphrased into a softer claim.</p>
+  {% if prov_l09 %}
+  <h3>The Pink Sheet date-parse fix (L09)</h3>
+  <p>The registered commodity panel carried a date-parsing defect — every month collapsed to January. The web package re-parsed each of the {{ meta.by_category.wb_commodities }} Pink Sheet series from the raw World Bank monthly cache with the correct year/month key and verified that the per-year value multisets are identical to the registered panel: no value changed.</p>
+  <blockquote class="ark-note"><strong>{{ prov_l09.value_transform }}</strong> — factor {{ prov_l09.transform_factor }}. {{ prov_l09.transform_documented_in }}.</blockquote>
+  {% endif %}
+  {% if prov_d650 %}
+  <h3>The TFP rebase (D650)</h3>
+  <p>The ERS national total-factor-productivity series ships rebased to the registry's index contract. The rebase is a pure index rescale — every growth rate is preserved — and the factor is recorded, not hidden:</p>
+  <blockquote class="ark-note"><strong>{{ prov_d650.value_transform }}</strong> — factor {{ prov_d650.transform_factor }}. {{ prov_d650.transform_documented_in }}.</blockquote>
+  <p class="ark-fineprint">Three further ERS productivity registrations (labor and capital productivity indices, state-level TFP) did NOT ship: the source file stores input/output and TFP indices only, and deriving them would change the construction. They are in the known-gaps table below.</p>
+  {% endif %}
+
+  <h2>What is missing, stated plainly</h2>
+  <p>{{ meta.counts.known_gaps_total }} registered series are not in this package — {{ meta.counts.known_gaps_publish_true }} publish:true honest measured blockers and {{ meta.counts.known_gaps_publish_false }} publish:false triage entries. Every one is named below with the manifest's own reason; none is fabricated, padded or proxied. The categories they belong to (IMF commodities, FAS GATS, ERS food prices) have no domain pages for exactly this reason.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-gaps">
+  <table data-arktable class="ark-table">
+    <caption id="cap-gaps">Known gaps — {{ meta.counts.known_gaps_total }} registered series not shipped</caption>
+    <thead><tr><th scope="col">ID</th><th scope="col">Series</th><th scope="col">Category</th><th scope="col">Publish</th><th scope="col">Reason (the manifest's own)</th></tr></thead>
+    <tbody>
+      {% for g in gaps %}
+      <tr>
+        <td data-label="ID"><code>{{ g.series_id }}</code></td>
+        <td data-label="Series">{{ g.display_name }}</td>
+        <td data-label="Category">{{ g.category | replace('_', ' ') }}</td>
+        <td data-label="Publish">{{ g.publish }}</td>
+        <td data-label="Reason">{{ g.reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>How liveness is reported</h2>
+  <p>Every “through” date on this site is the <strong>last real observation in the file</strong>. It is never a declared end year, and it is never a projection.</p>
+  <ul>
+    <li>The calendar coverage endpoints span {{ meta.coverage.first_observation }} to {{ meta.coverage.last_real_observation }}, re-measured from the shipped files. The manifest's own liveness note: {{ meta.coverage._liveness_note }}</li>
+    <li>Monthly Pink Sheet series key on their <code>date</code> column (YYYY-MM strings) and are labelled as months; annual NASS/ERS/FAO series key on <code>year</code> and are labelled as years.</li>
+  </ul>
+
+  <h2>Units</h2>
+  <p>Units are the manifest's own strings, displayed verbatim: <code>usd_per_metric_ton</code>, <code>usd_per_kg</code>, <code>tonnes_per_hectare</code>, <code>thousands_usd</code>, <code>index_1948=100</code>, and so on. The package build fails on any <code>mixed_</code> unit string, so no series blends units; where the original source unit differs (bushels per acre, hundredweight), the conversion is the DPR-documented factor recorded per series in <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>. The flagship price-cycle frame charts cotton on its own right-axis unit rather than converting it.</p>
+
+  <p class="ark-fineprint">Per-series provenance: <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>.
+  Per-series dictionary: <a href="/downloads/data_dictionary.csv">data_dictionary.csv</a>.</p>
+</section>
+{% endblock %}

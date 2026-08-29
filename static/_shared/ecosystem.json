@@ -1,0 +1,1211 @@
+{
+  "_comment": "Canonical Heterodata ecosystem manifest. Single source for the header ecosystem switcher, the heterodata.org hub cards, and the cross-site link graph. Each site may carry a `cdf` block (data/code/outputs targets + site_repo + citation + llms_txt) consumed by ark-triad.js to render the Research Triad and Action Footer; `cdf: null` means the site intentionally has no triad. Sites are listed hub-first, then alphabetically by title; each lists its subpages for the switcher dropdown. A page path may be an absolute URL. Sites fetch their own vendored copy of this file, so a change here takes effect per-site at that site's next redeploy.",
+  "version": "3.1",
+  "kit_version": "2.0",
+  "updated": "2026-08-16",
+  "brand": {
+    "lead": "Heterodata",
+    "tagline": "An Arcanum Research project"
+  },
+  "anchors": {
+    "hub": {
+      "name": "Heterodata",
+      "url": "https://heterodata.org",
+      "role": "Research hub — front door to the data tools"
+    },
+    "author": {
+      "name": "nickanderson.us",
+      "url": "https://nickanderson.us",
+      "role": "Architect"
+    }
+  },
+  "sites": [
+    {
+      "key": "nickanderson",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "https://files.heterodata.org",
+          "kind": "index",
+          "size": "varies by dataset",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet",
+            "pdf"
+          ],
+          "note": "Author-anchor site: data lives in the estate file server, not in a per-site bundle."
+        },
+        "code": {
+          "href": "https://github.com/andenick",
+          "kind": "index",
+          "langs": [
+            "r",
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "https://heterodata.org",
+          "label": "Heterodata research hub"
+        },
+        "site_repo": "https://github.com/andenick/nickanderson.us",
+        "citation": "Anderson, N. (2026). Nick Anderson - Economics Research. https://www.nickanderson.us.",
+        "llms_txt": true,
+        "llms_txt_note": "Hand-authored; the site is an ecosystem anchor as well as a sites[] member."
+      },
+      "title": "Nick Anderson",
+      "display": "nickanderson.us",
+      "url": "https://www.nickanderson.us",
+      "accent": "#640000",
+      "status": "live",
+      "anchor_role": "author",
+      "tagline": "Author anchor of the Heterodata ecosystem - public finance, banking and financial history, and the construction of long-run economic data.",
+      "pages": [
+        {
+          "label": "Research",
+          "path": "/research.html"
+        },
+        {
+          "label": "TNSE",
+          "path": "/tnse.html"
+        },
+        {
+          "label": "AI Tools",
+          "path": "/aitools.html"
+        },
+        {
+          "label": "Projects",
+          "path": "/projects.html"
+        },
+        {
+          "label": "Data",
+          "path": "/data.html"
+        },
+        {
+          "label": "About",
+          "path": "/about.html"
+        }
+      ]
+    },
+    {
+      "key": "foodberg",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/downloads/foodberg-data.zip",
+          "kind": "bundle",
+          "size": "12 MB",
+          "formats": [
+            "csv",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "https://github.com/andenick/Foodberg",
+          "kind": "repo",
+          "langs": [
+            "python",
+            "typescript"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Explore"
+        },
+        "site_repo": "https://github.com/andenick/Foodberg",
+        "citation": "Anderson, N. (2026). Foodberg. https://foodberg.org.",
+        "llms_txt": true
+      },
+      "title": "Foodberg",
+      "display": "foodberg.org",
+      "url": "https://foodberg.org",
+      "accent": "#ea580c",
+      "status": "live",
+      "tagline": "Global food & commodity price explorer, drawing on USDA WASDE, FAO, and World Bank sources.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/"
+        },
+        {
+          "label": "Data",
+          "path": "/#data"
+        },
+        {
+          "label": "Methodology",
+          "path": "/#methodology"
+        }
+      ]
+    },
+    {
+      "key": "freenic",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/api/download/bulk/freenic_slice.zip",
+          "kind": "bundle",
+          "size": "20.8 MB",
+          "formats": [
+            "csv",
+            "parquet"
+          ],
+          "dictionary": "/dictionary",
+          "bulk": {
+            "href": "https://data.freenic.org/",
+            "kind": "bulk",
+            "size": "67 files, 13.9 GiB",
+            "label": "Bulk release"
+          }
+        },
+        "code": {
+          "href": "/api/code/repro_bundle.zip",
+          "kind": "bundle",
+          "langs": [
+            "python",
+            "r"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explorer",
+          "label": "Explorer"
+        },
+        "site_repo": "https://github.com/andenick/FreeNIC",
+        "citation": "Anderson, N. (2026). FreeNIC. https://freenic.org.",
+        "llms_txt": true
+      },
+      "title": "FreeNIC",
+      "display": "freenic.org",
+      "url": "https://freenic.org",
+      "accent": "#64748b",
+      "status": "live",
+      "tagline": "Bank-level U.S. financial-data explorer — failures, FRED series, and active institutions; full 67-file, 13.9 GiB parquet release at data.freenic.org.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explorer"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Bulk data",
+          "path": "https://data.freenic.org/"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        }
+      ]
+    },
+    {
+      "key": "gerhard",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/downloads/data.zip",
+          "kind": "bundle",
+          "size": "14.1 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ],
+          "size_bytes": 14059715,
+          "_size_note": "Generated 2026-08-04 by deploy/pubfin/webapp/data_pipeline/fix_gh1516.py from the TOTAL row of site_data/downloads/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. Was 14,013,467 bytes after the GH-10 retraction, 14,020,409 after GH-11 and 14,010,943 after GH-12/13/14; the bundle moved to 14059715 bytes when S020 and S022 were rebuilt at their generators and us_government_expenditure's phantom column was dropped (GH-15 / GH-16, with GH-17 units and GH-18 coverage). No dataset was added or removed: 39 parquet / 42 members either side. Tree-verified against the rebaked bundle, NOT live-verified — no box access was attempted."
+        },
+        "code": {
+          "href": "/downloads/code.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/treasury/duration",
+          "label": "Duration study (north-star)"
+        },
+        "site_repo": "https://github.com/andenick/gerhard",
+        "citation": "Anderson, N. (2026). Gerhard - The History and Present of American Public Finance. https://publicfinance.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Gerhard",
+      "display": "publicfinance.heterodata.org",
+      "url": "https://publicfinance.heterodata.org",
+      "accent": "#15803d",
+      "status": "live",
+      "tagline": "The history and present of American public finance — taxation, spending, and debt over time.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "History",
+          "path": "/history"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://gerhard.heterodata.org"
+    },
+    {
+      "key": "hmda",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "?view=Data+%26+About",
+          "kind": "page",
+          "size": null,
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "https://files.heterodata.org/hmda-processing-code/hmda-processing-pipeline.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "?view=Explore",
+          "label": "Explore the dashboard"
+        },
+        "site_repo": "https://files.heterodata.org/hmda-dashboard-source/hmda-dashboard-source.zip",
+        "citation": "Anderson, N. (2026). HMDA Explore. https://hmdaexplore.com.",
+        "llms_txt": false,
+        "llms_txt_note": "Bare Streamlit behind the Cloudflare tunnel; enableStaticServing serves only /app/static/*, not root /llms.txt — documented CDF exception (site_docs/hmda.md)."
+      },
+      "title": "HMDA Explore",
+      "display": "hmdaexplore.com",
+      "url": "https://hmdaexplore.com",
+      "accent": "#0891b2",
+      "status": "live",
+      "tagline": "A dashboard over the Home Mortgage Disclosure Act data on U.S. mortgage lending.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/#explore"
+        },
+        {
+          "label": "Data",
+          "path": "/#data"
+        },
+        {
+          "label": "Code",
+          "path": "/#code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/#methodology"
+        }
+      ]
+    },
+    {
+      "key": "jjmuni",
+      "cdf": null,
+      "title": "JJ Muni",
+      "display": "jjmuni.com",
+      "url": "https://jjmuni.com",
+      "accent": "#0ea5e9",
+      "status": "live",
+      "affiliated": true,
+      "external_owner": true,
+      "tagline": "Westchester County sidewalk-coverage web-map — pedestrian infrastructure, tract by tract.",
+      "pages": [
+        {
+          "label": "Map",
+          "path": "/"
+        }
+      ]
+    },
+    {
+      "key": "vlad",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/api/download/vlad_corpus_inventory.zip",
+          "kind": "bundle",
+          "size": "4.9 MB",
+          "formats": [
+            "csv",
+            "parquet"
+          ],
+          "license": "CC-BY-4.0",
+          "note": "catalog metadata, not observation values",
+          "size_bytes": 4932714,
+          "_size_note": "Generated 2026-07-31 by deploy/vlad/app/build_bundle.py from the TOTAL row of app/data/bundles/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. Was '3.4 MB' against a 3,415,377-byte bundle built from the 32,179-table slice; the slice was rebuilt 2026-07-31 against the grown the extraction database (55,749 tables) and the bundle grew to 4,956,552 bytes. The bundle is byte-reproducible (three consecutive builds agree). Re-derived 2026-08-03 (F1.1): build_slice.py was re-run against the same the extraction database and reproduced 55,749 tables / 175 concordances exactly, but exposed a non-deterministic modal-topic tie-break (set iteration under PYTHONHASHSEED) that flipped one concordance row run to run; the tie-break is now alphabetical, concordances_catalog.csv grew 30,023 → 30,028 B and the bundle 4,956,552 → 4,956,553 B, byte-identical across three consecutive builds (sha256 8ecfb604c4c52689c7878479200e171058a5efe7d757f1d1bf1b35fa9ef82389). Tree-verified, NOT live-verified — the box still serves the 32,179-table slice until the F1.1 queue entry ships. Re-derived 2026-08-12 (Q3 execution + markdown-display fix): 77 title cells display-sanitized (the extraction database untouched), pyarrow 21->24 writer bump isolated (-13,923 B) vs the fix itself (-37 B); bundle 4,956,553 -> 4,935,157 B, sha256 e955b86a2d6e6f0eacebfd31566f5f6ce1fe2701dff7a0572e05d0ec6f16a81b, byte-identical across two consecutive builds. LIVE-VERIFIED 2026-08-12: the href serves exactly 4,935,157 bytes. Re-derived 2026-08-13 (shipped-CSV line-ending fix): build_slice.py handed csv.writer output to Path.write_text with the default newline, so Windows universal-newline translation doubled the CR in every RFC-4180 terminator — the shipped tables_catalog.csv carried 55,750 CR-CR-LF terminators and a strict csv.reader saw 111,499 rows, half of them blank, while the Parquet sibling was clean. The writer now passes newline=\"\" and all six baked CSVs are clean: tables_catalog.csv 22,306,503 → 22,250,685 B parsing to exactly 55,749 data rows / 0 blank, concordances_catalog.csv 30,023 → 29,847 B, and the four aggregate CSVs lose their doubled CRs too. Parquet is untouched (tables_catalog.parquet still sha256 6becb8d4089086497d896d1bd1a15684469e736c6c487d09fd4791a2b004e91e, 55,749 rows) and the slice still reports 55,749 tables / 175 concordances / 1,716 concordance members / 69 taxonomy terms with n_title_values_display_sanitized = 77 (the 2026-08-12 fix survives). Bundle 4,935,157 → 4,932,712 B, sha256 5afa64e4d3a88de8c130d6c853bc65298c4e6f91dfede9cb899e6d8cfc0aaa76. Determinism: two consecutive full builds produced byte-identical CSV and Parquet exports, and the bundler re-run against an unchanged slice reproduced the zip byte-for-byte; the zip is reproducible only for a given slice bake, because its PROVENANCE.csv carries slice_built_at, so a fresh slice bake shifts the compressed zip by a byte or two (a build stamp, not data — the earlier \"byte-identical across builds\" claims held only because the stamp compressed to the same length). Tree-verified, NOT live-verified — the box still serves the 4,935,157-byte bundle until this ships."
+        },
+        "code": {
+          "href": "/api/code/repro_bundle.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/charts",
+          "label": "Charts"
+        },
+        "site_repo": "https://github.com/andenick/vlad-web",
+        "citation": "Anderson, N. (2026). Vlad. https://ussr.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Vlad",
+      "display": "ussr.heterodata.org",
+      "url": "https://ussr.heterodata.org",
+      "accent": "#991b1b",
+      "status": "live",
+      "roadmap": true,
+      "tagline": "Named for Vladimir Lenin — the great political economist — and Vladimir Voytinsky, the Soviet economist and statistician: Imperial Russian and Soviet official statistics, read from the state's own returns.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explorer"
+        },
+        {
+          "label": "Roadmap",
+          "path": "/roadmap"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://vlad.heterodata.org"
+    },
+    {
+      "key": "leontief",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/api/bulk/all.zip",
+          "kind": "bundle",
+          "size": "15.0 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ],
+          "license": "CC-BY-4.0"
+        },
+        "code": {
+          "href": "/api/code/bundle.zip",
+          "kind": "bundle",
+          "langs": [
+            "python",
+            "r"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/studies",
+          "label": "Studies"
+        },
+        "site_repo": "https://github.com/andenick/leontief",
+        "citation": "Anderson, N. (2026). Leontief: U.S. Input-Output Tables, 1997-2024. https://inputoutput.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Leontief",
+      "display": "inputoutput.heterodata.org",
+      "url": "https://inputoutput.heterodata.org",
+      "accent": "#4f46e5",
+      "status": "live",
+      "tagline": "Input-output matrix explorer — compute and inspect the Leontief inverse across sectors.",
+      "pages": [
+        {
+          "label": "Tables",
+          "path": "/tables"
+        },
+        {
+          "label": "Studies",
+          "path": "/studies"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://leontief.heterodata.org"
+    },
+    {
+      "key": "lewis",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/api/bulk/all.zip",
+          "kind": "bundle",
+          "size": "4.2 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "/api/code/bundle.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/fof/return-reversal",
+          "label": "Return Reversal"
+        },
+        "site_repo": "https://github.com/andenick/lewis",
+        "citation": "Anderson, N. (2026). Lewis. https://trade.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Lewis",
+      "display": "trade.heterodata.org",
+      "url": "https://trade.heterodata.org",
+      "accent": "#dc2626",
+      "status": "live",
+      "tagline": "International Economics Analysis Platform — balance-of-payments and cross-border value transfer across 220 economies, with trade profiles for 214 countries.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "Gallery",
+          "path": "/gallery"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://lewis.heterodata.org"
+    },
+    {
+      "key": "methodex",
+      "cdf": {
+        "data": {
+          "href": "/download/bundle.zip",
+          "kind": "bundle",
+          "size": "144.2 KB",
+          "formats": [
+            "csv"
+          ],
+          "note": "public-domain US-federal layer only",
+          "size_bytes": 144206,
+          "_size_note": "Generated 2026-08-13 by deploy/methodex/webapp/data_pipeline/build_bundle.py from the TOTAL row of webapp/site_data/downloads/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. The label read '108.5 KB' from the site's first CDF wiring (2026-07-14) and was never re-derived: 108,465 bytes is the size of methodex_public_data.zip.bak_pre_1.0, a SUPERSEDED artifact that /download/bundle.zip has not served since 2026-07-29. The route serves webapp/site_data/downloads/methodex_public_data.zip, baked into the image by Dockerfile.web's 'COPY webapp/site_data'; there is no second bulk/static route, and site_data is not statically mounted (only /static is), so the .bak_pre_1.0 file ships in the image but is not web-reachable. The shipped zip was 147,358 bytes and still carried the pre-exclusion 1,069-document carve, including all 115 shadow-library-sourced in-copyright rows the 2026-08-07 incident removed from every other public surface. Rebaked 2026-08-13 against the served 954-document store: 147,358 -> 144,206 bytes, sha256 4f32367f98dfe3420b72a7e7df5e63ca39f3efeac8fc4a95eea4b2f603efd71f, byte-identical across two consecutive builds. Of the six members, LICENSE.txt / data_dictionary.csv / statistics.csv / revision_events.csv are byte-identical to the 2026-07-29 bundle; documents.csv drops exactly the 115 excluded rows (1,069 -> 954, zero field changes among the 954 survivors) and PROVENANCE.csv's document count, previously typed as 1069, is now computed from the served store at build time. Tree-verified, NOT live-verified: the box still serves the 147,358-byte bundle until this ships."
+        },
+        "code": {
+          "href": "/download/site_repro.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/docs",
+          "label": "Docs"
+        },
+        "mcp": {
+          "href": "https://mcp.methodex.fyi/mcp",
+          "endpoint": "https://mcp.methodex.fyi/mcp",
+          "tools": 13,
+          "transport": "streamable-http",
+          "label": "Agents: connect via MCP"
+        },
+        "site_repo": "https://github.com/andenick/methodex-web",
+        "citation": "Anderson, N. (2026). Methodex. https://methodex.fyi.",
+        "llms_txt": true
+      },
+      "title": "Methodex",
+      "display": "methodex.fyi",
+      "url": "https://methodex.fyi",
+      "accent": "#7c4dff",
+      "status": "live",
+      "tagline": "A public-domain economic-methodology layer — also an MCP API at mcp.methodex.fyi/mcp.",
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "Docs",
+          "path": "/docs"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ]
+    },
+    {
+      "key": "mordecai",
+      "title": "Mordecai",
+      "display": "agriculture.heterodata.org",
+      "url": "https://agriculture.heterodata.org",
+      "accent": "#78350f",
+      "status": "planned",
+      "tagline": "US and world agriculture as an economic system - crop yields, commodity price cycles, farm income, subsidies and agricultural trade, from named public statistical sources.",
+      "cdf": {
+        "provisional": true,
+        "data": {
+          "href": "/downloads/mordecai_data.zip",
+          "kind": "bundle",
+          "size": "13.8 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "/downloads/mordecai_code.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Commodity price-cycle explorer"
+        },
+        "site_repo": null,
+        "citation": "Anderson, N. (2026). Mordecai - Agriculture & Food Systems. https://agriculture.heterodata.org.",
+        "llms_txt": true
+      },
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ]
+    },
+    {
+      "key": "myrdal",
+      "title": "Myrdal",
+      "display": "population.heterodata.org",
+      "url": "https://population.heterodata.org",
+      "accent": "#1d4ed8",
+      "status": "live",
+      "tagline": "Population as a cause of economic outcomes - long-run world population, the demographic transition, US county age structure and nativity, and internal migration flows, from named public statistical sources.",
+      "cdf": {
+        "provisional": true,
+        "data": {
+          "href": "/downloads/myrdal_data.zip",
+          "kind": "bundle",
+          "size": "37.4 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "/downloads/myrdal_code.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Population explorer"
+        },
+        "site_repo": null,
+        "citation": "Anderson, N. (2026). Myrdal - Demography & Migration. https://population.heterodata.org.",
+        "llms_txt": true
+      },
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://myrdal.heterodata.org"
+    },
+    {
+      "key": "rachel",
+      "title": "Rachel",
+      "display": "climate.heterodata.org",
+      "url": "https://climate.heterodata.org",
+      "accent": "#0c4a6e",
+      "status": "planned",
+      "tagline": "The physical climate system and humanity's emissions response in one place - global temperature, greenhouse gases, oceans, ice, water, extremes, emissions, energy, policy and paleoclimate, from named public statistical sources.",
+      "cdf": {
+        "provisional": true,
+        "data": {
+          "href": "/downloads/rachel_data.zip",
+          "kind": "bundle",
+          "size": "75.4 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "/downloads/rachel_code.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Temperature + CO2 explorer"
+        },
+        "site_repo": null,
+        "citation": "Anderson, N. (2026). Rachel - Climate System & Emissions Response. https://climate.heterodata.org.",
+        "llms_txt": true
+      },
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ]
+    },
+    {
+      "accent": "#8b1a1a",
+      "cdf": {
+        "provisional": true,
+        "data": {
+          "href": "/data",
+          "kind": "page",
+          "formats": [
+            "csv"
+          ],
+          "license": "CC-BY-4.0",
+          "note": "20 race-economy CSVs + data dictionary + citation record",
+          "dictionary": "/data/files/data_dictionary.csv"
+        },
+        "code": {
+          "href": "https://github.com/andenick/race-web",
+          "kind": "repo",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Explore the series"
+        },
+        "site_repo": "https://github.com/andenick/race-web",
+        "citation": "Anderson, N. (2026). DuBois. https://race.heterodata.org.",
+        "llms_txt": true
+      },
+      "display": "race.heterodata.org",
+      "key": "race",
+      "pages": [
+        {
+          "label": "Wealth Gap",
+          "path": "/wealth-gap"
+        },
+        {
+          "label": "Employment",
+          "path": "/employment"
+        },
+        {
+          "label": "Criminal Justice",
+          "path": "/criminal-justice"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        }
+      ],
+      "status": "live",
+      "tagline": "Race, stratification and economic disparities in the United States across six measurable dimensions — wealth, income, employment, poverty, housing, and criminal justice — reconstructed from authoritative public sources.",
+      "title": "DuBois",
+      "url": "https://race.heterodata.org"
+    },
+    {
+      "key": "gordon",
+      "cdf": {
+        "provisional": false,
+        "data": [
+          {
+            "href": "/api/download/bulk/gordon_data.zip",
+            "kind": "bundle",
+            "size": "785.8 KB",
+            "formats": [
+              "csv",
+              "xlsx",
+              "parquet"
+            ]
+          },
+          {
+            "href": "/api/prices/download",
+            "kind": "item-ledger slice behind /prices - select with ?item=&areas=",
+            "formats": [
+              "csv",
+              "parquet"
+            ]
+          },
+          {
+            "href": "/api/labor/download",
+            "kind": "local-labor-market slice behind /labor - select with ?measure=&geographies=",
+            "formats": [
+              "csv",
+              "parquet"
+            ]
+          },
+          {
+            "href": "/api/pricemap/levels/download",
+            "kind": "price-map dollar-level slice behind /pricemap - select with ?item=&areas=",
+            "formats": [
+              "csv",
+              "parquet"
+            ]
+          },
+          {
+            "href": "/api/pricemap/costmap/download",
+            "kind": "price-map metropolitan cost-map slice behind /pricemap - select with ?measure=&areas=",
+            "formats": [
+              "csv",
+              "parquet"
+            ]
+          },
+          {
+            "href": "/api/pricemap/wholesale/download",
+            "kind": "price-map daily wholesale slice behind /pricemap - select with ?commodity=&package=&cities=",
+            "formats": [
+              "csv",
+              "parquet"
+            ]
+          }
+        ],
+        "code": {
+          "href": "/api/code/gordon_site_repro.zip",
+          "kind": "bundle",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/studies",
+          "label": "Studies"
+        },
+        "site_repo": "https://github.com/andenick/gordon-web",
+        "citation": "Anderson, N. (2026). Gordon. https://pricestability.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Gordon",
+      "display": "pricestability.heterodata.org",
+      "url": "https://pricestability.heterodata.org",
+      "accent": "#be185d",
+      "status": "live",
+      "tagline": "Gordon - U.S. employment-and-inflation explorer on BLS/BEA/Federal-Reserve primary data, read through a heterodox real-competition (Shaikh) lens. Named for Robert J., David M. and Margaret S. Gordon, who worked on how inflation and employment are measured.",
+      "pages": [
+        {
+          "label": "Prices",
+          "path": "/prices"
+        },
+        {
+          "label": "Price map",
+          "path": "/pricemap"
+        },
+        {
+          "label": "Labor",
+          "path": "/labor"
+        },
+        {
+          "label": "Explorer",
+          "path": "/explorer"
+        },
+        {
+          "label": "Studies",
+          "path": "/studies"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://gordon.heterodata.org"
+    },
+    {
+      "key": "shaikh",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/api/download/shaikh-data_v1.0.0.zip",
+          "kind": "bundle",
+          "size": "3.2 MB",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ]
+        },
+        "code": {
+          "href": "https://github.com/andenick",
+          "kind": "repo",
+          "langs": [
+            "python",
+            "r"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Explore"
+        },
+        "site_repo": null,
+        "citation": "Anderson, N. (2026). Shaikh Data. https://shaikh.heterodata.org.",
+        "llms_txt": true
+      },
+      "title": "Shaikh Data",
+      "display": "shaikh.heterodata.org",
+      "url": "https://shaikh.heterodata.org",
+      "accent": "#0d9488",
+      "status": "live",
+      "tagline": "Anu-Viz data hub — RSCD & RMWND economic time series with interactive charts, downloads, and full provenance.",
+      "pages": [
+        {
+          "label": "RSCD — Explore",
+          "path": "/rscd/explore"
+        },
+        {
+          "label": "RSCD — Data",
+          "path": "/rscd/download"
+        },
+        {
+          "label": "RSCD — Code",
+          "path": "/rscd/code"
+        },
+        {
+          "label": "RSCD — About",
+          "path": "/rscd/about"
+        },
+        {
+          "label": "RMWND — Explore",
+          "path": "/rmwnd/explore"
+        },
+        {
+          "label": "RMWND — Data",
+          "path": "/rmwnd/download"
+        }
+      ],
+      "aliases": [
+        "https://profit.heterodata.org"
+      ]
+    },
+    {
+      "key": "erwin",
+      "title": "Erwin",
+      "display": "defense.heterodata.org",
+      "url": "https://defense.heterodata.org",
+      "accent": "#4b5320",
+      "status": "live",
+      "tagline": "Military spending as an endogenous feature of capitalism — US defense spending, cross-country military expenditure (SIPRI), NATO burden-sharing, the arms industry, and defense employment.",
+      "cdf": {
+        "data": {
+          "href": "/downloads/data.zip",
+          "kind": "bundle",
+          "formats": [
+            "csv",
+            "parquet",
+            "zip"
+          ],
+          "size": "15.6 MB",
+          "size_bytes": 15625125,
+          "note": "325 published series; 324 as per-series CSV + Parquet, plus a full data dictionary and a provenance record. One zip.",
+          "dictionary": "/downloads/data_dictionary.csv",
+          "bundle_manifest": "/downloads/BUNDLE_MANIFEST.csv",
+          "page": "/data",
+          "_size_note": "Corrected 2026-08-04 (N2.1) from the stale 15537057/'328 series' entry. Derived, never typed: bundle rebuilt in verification from fixed sources 2026-08-04 = 15,625,125 bytes / 654 members / sha256 cb11334e..., byte-identical data to the shipped bundle (only the registry date line differs). Live truth since the 2026-08-03 quarantine ship: 325 published series / 324 CSV+Parquet / 16 categories. See queue_entries_N12.md."
+        },
+        "code": {
+          "href": "https://github.com/andenick/erwin-web",
+          "kind": "repo",
+          "langs": [
+            "python"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/explore",
+          "label": "Defense-spending explorer"
+        },
+        "site_repo": "https://github.com/andenick/erwin-web",
+        "citation": "Anderson, N. (2026). Erwin - Defense Economics. https://defense.heterodata.org.",
+        "llms_txt": true,
+        "_href_note": "2026-07-29: data.href pointed back at the real bulk bundle route /downloads/data.zip. Earlier that day it had been demoted to the /data page because /downloads/data.zip had NO route handler in the app and returned 404. app/downloads.py now serves it from the mounted package and the route was VERIFIED BY REQUEST (200, 15724695 bytes) - not by reading this manifest. `size` and `size_bytes` are the bundle's EXACT on-disk size, equal to the TOTAL row of bundles/data/BUNDLE_MANIFEST.csv; check_cdf.py check (e) compares any on-page data-cdf-size against that row, and a typed size label that drifts is the methodex defect. Re-run tools/build_bundle.py then tools/build_web_manifest.py --with-bundle and update these two numbers together whenever the data changes. 2026-07-30: the three upstream data defects were fixed at source (D276-D280 units millions_usd not billions_usd and renamed to the whole BEA table they actually contain; SIPRI Top-100 arms_revenue re-extracted from the correct year-matched column; XS012/XS013 quarantined because the SIPRI source publishes no profit or employment column in any year). Published series 330 -> 328, per-series downloads 329 -> 327, bundle 15,724,695 -> 15,537,057 bytes / 664 -> 660 members. Size and note above updated together; VERIFIED BY REQUEST against the rebuilt deployment, not by reading this manifest."
+      },
+      "pages": [
+        {
+          "label": "Explore",
+          "path": "/explore"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "codename_url": "https://erwin.heterodata.org"
+    },
+    {
+      "key": "volcker",
+      "title": "Volcker",
+      "display": "volcker.org",
+      "url": "https://volcker.org",
+      "accent": "#b8860b",
+      "status": "live",
+      "tagline": "The US bank capital regime, measured: where each requirement comes from, how the estimation math changed vintage by vintage, and what eighteen years of supervisory stress testing did to capital — 32 firm case studies at a pinned 2026Q1 vintage.",
+      "cdf": {
+        "provisional": false,
+        "data": {
+          "href": "/data",
+          "kind": "catalog",
+          "formats": [
+            "csv",
+            "xlsx",
+            "parquet"
+          ],
+          "size": "481 MB",
+          "size_bytes": 481377701,
+          "note": "15 datasets x 3 formats; size_bytes COMPUTED from BUNDLE_MANIFEST.csv at record time (2026-08-16, post orthography rebuild), never typed; per-file sizes read from the manifest at request time.",
+          "page": "/data"
+        },
+        "code": {
+          "href": "/code",
+          "kind": "page",
+          "langs": [
+            "python",
+            "r"
+          ],
+          "license": "MIT"
+        },
+        "outputs": {
+          "href": "/aggregate",
+          "label": "The 163-year aggregate"
+        },
+        "site_repo": null,
+        "citation": "Anderson, N. (2026). Volcker - The US bank capital regime, measured. https://volcker.org.",
+        "llms_txt": true,
+        "llms_txt_note": "Served at /llms.txt by the 2026-08 rebuild; verified against the local build 2026-08-16. Re-verify live at go-live (CS-F3).",
+        "_href_note": "2026-08-16 (E-4 close-out, CS-F2): row updated for the volcker.org relaunch ('The US bank capital regime, measured'; keep-and-redesign ratified 2026-08-05). Every field verified against the built tree (554+ tests; D13 PASS over 79 pages). The prior row (11-theories identity, bundle hrefs, llms_txt false) is preserved in ecosystem.json.bak-preF2-20260816 as dated evidence. CORRECTED same day (F2b): the first F2 edit typed a pre-rebuild size_bytes (342,401,620), missed the legacy pages array (/studies, /explorer, /resources — 404 on the rebuild), said nineteen exercises against the site's corrected eighteen-years wording, and left top-level llms_txt unset. All four now derive from the built tree; size computed from BUNDLE_MANIFEST.csv = 481,377,700."
+      },
+      "pages": [
+        {
+          "label": "Aggregate",
+          "path": "/aggregate"
+        },
+        {
+          "label": "Banks",
+          "path": "/banks"
+        },
+        {
+          "label": "Stress",
+          "path": "/stress"
+        },
+        {
+          "label": "Regime",
+          "path": "/regime"
+        },
+        {
+          "label": "Measurement",
+          "path": "/measurement"
+        },
+        {
+          "label": "Categories",
+          "path": "/categories"
+        },
+        {
+          "label": "Data",
+          "path": "/data"
+        },
+        {
+          "label": "Code",
+          "path": "/code"
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology"
+        },
+        {
+          "label": "About",
+          "path": "/about"
+        }
+      ],
+      "llms_txt": true
+    }
+  ],
+  "pairing_note_2026_08_18": "Descriptive canonical URLs per ESTATE_PAIRING_HYPERPLAN_2026-08-18.md: codename hostnames 301 to url; codename_url preserved for provenance; branding (name/tagline) deliberately unchanged.",
+  "reserved_aliases": {
+    "labor": "Wunderlich",
+    "inequality": "Piketty",
+    "justice": "Michelle",
+    "healthcare": "Nightingale",
+    "agriculture": "Mordecai",
+    "securities": "Graham",
+    "climate": "Rachel"
+  },
+  "struck_aliases_2026_08_18": [
+    "Jane",
+    "Soroban",
+    "Kalendern",
+    "TNSE",
+    "InvestorHistory (investors)",
+    "WesleyVsMilton (businesscycles)",
+    "MacroModeling (models)",
+    "ABM (abm)"
+  ]
+}

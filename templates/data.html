@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Data — Mordecai{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>Data</h1>
+  <p class="ark-lede">Every shipped series, in three formats, with the dictionary and the provenance record beside them. Nothing on this page is typed by hand — the counts and the bundle size are read from the package's own manifest at render time.</p>
+
+  <h2>What the package contains</h2>
+  <p>These are <strong>separate measures</strong> and they are deliberately not all equal. Forcing them
+  to match would hide exactly the things a user needs to know.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-counts">
+  <table data-arktable class="ark-table">
+    <caption id="cap-counts">Package counts, read from <code>WEB_MANIFEST.json</code></caption>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Count</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Measure">Series registered</td><td data-label="Count">{{ meta.counts.series_registered }}</td><td data-label="What it means">The registry of record.</td></tr>
+      <tr><td data-label="Measure">Series publish:true</td><td data-label="Count">{{ meta.counts.series_publish_true }}</td><td data-label="What it means">Re-measured from the registry's publish flags.</td></tr>
+      <tr><td data-label="Measure">Series shipped</td><td data-label="Count">{{ meta.counts.series_shipped }}</td><td data-label="What it means">{{ meta.counts.known_gaps_publish_true }} publish:true series are honest measured blockers named in the known-gaps table on <a href="/methodology">Methodology</a> — none is dropped silently.</td></tr>
+      <tr><td data-label="Measure">CSV files</td><td data-label="Count">{{ meta.counts.chopped_csv }}</td><td data-label="What it means">One per series, under <code>chopped/</code>.</td></tr>
+      <tr><td data-label="Measure">Parquet files</td><td data-label="Count">{{ meta.counts.chopped_parquet }}</td><td data-label="What it means">One per series, same rows.</td></tr>
+      <tr><td data-label="Measure">XLSX files</td><td data-label="Count">{{ meta.counts.chopped_xlsx }}</td><td data-label="What it means">One per series, same rows; {{ meta.counts.xlsx_skipped_over_limit }} skipped over the 500,000-row cap.</td></tr>
+      <tr><td data-label="Measure">Series that can be charted</td><td data-label="Count">{{ meta.counts.series_chartable }}</td><td data-label="What it means">The manifest's own chartable measure; a future cross-section would say why it will not draw.</td></tr>
+      <tr><td data-label="Measure">Observations</td><td data-label="Count">{{ "{:,}".format(meta.counts.observations_total) }}</td><td data-label="What it means">Data rows across every series file.</td></tr>
+      <tr><td data-label="Measure">Domains</td><td data-label="Count">{{ meta.counts.categories_shipped }}</td><td data-label="What it means">Registry categories with shipped series; {{ meta.counts.categories_registered }} registered.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Download everything</h2>
+  {% if meta.bundles and meta.bundles.data %}
+  <p class="ark-btn-group">
+    <a class="ark-btn" href="{{ meta.bundles.data.href }}"
+       data-cdf-size="{{ meta.bundles.data.manifest_total_bytes or meta.bundles.data.bytes }}">Download the data bundle (.zip)</a>
+    <a class="ark-btn ark-btn-outline" href="{{ meta.bundles.code.href }}">Download the site code (.zip)</a>
+  </p>
+  <p class="ark-fineprint">{{ "{:,}".format(meta.bundles.data.manifest_total_bytes or meta.bundles.data.bytes) }} bytes. The zip unpacks to the per-series <code>chopped/</code>, <code>chopped_parquet/</code> and <code>chopped_xlsx/</code> trees, plus the data dictionary, the provenance record, the terms and the citation file. Per-member byte counts and SHA-256 hashes are published in <a href="/downloads/BUNDLE_MANIFEST.csv">BUNDLE_MANIFEST.csv</a>, so the size above can be checked against the file rather than taken on trust.</p>
+  {% else %}
+  <p class="ark-note">The bundle has not been generated for this deployment. Individual series remain downloadable below.</p>
+  {% endif %}
+
+  <h2>Formats</h2>
+  <p>CSV, XLSX and Parquet. <strong>JSON is not offered as a data format</strong>.</p>
+  <ul>
+    <li><a href="/downloads/data_dictionary.csv">data_dictionary.csv</a> — {{ meta.counts.data_dictionary_rows }} rows, one per series: name, domain, units, frequency, source, coverage.</li>
+    <li><a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a> — one row per series: who published it, how it was retrieved, how it was built.</li>
+    <li><a href="/downloads/TERMS.md">TERMS.md</a> — terms of use. Each upstream publisher keeps its own.</li>
+    <li><a href="/downloads/CITATION.cff">CITATION.cff</a> — how to cite this dataset.</li>
+  </ul>
+
+  <h2>Every series</h2>
+  <p class="ark-fineprint">“Through” is the <strong>last real observation in the file</strong>, not a
+  declared end year. Units are the manifest's own strings, verbatim.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-series">
+  <table data-arktable class="ark-table">
+    <caption id="cap-series">All {{ meta.counts.series_shipped }} shipped series</caption>
+    <thead>
+      <tr>
+        <th scope="col">ID</th><th scope="col">Series</th><th scope="col">Domain</th>
+        <th scope="col">Units</th><th scope="col">Rows</th>
+        <th scope="col">From</th><th scope="col">Through</th><th scope="col">Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in meta.series %}
+      <tr>
+        <td data-label="ID"><code>{{ s.series_id }}</code></td>
+        <td data-label="Series">{{ s.display_name }}</td>
+        <td data-label="Domain"><a href="/domain/{{ s.category }}">{{ s.category | replace('_', ' ') }}</a></td>
+        <td data-label="Units">{% if s.units %}{{ s.units }}{% else %}—{% endif %}</td>
+        <td data-label="Rows">{{ "{:,}".format(s.rows_data) }}</td>
+        <td data-label="From">{{ s.first_observation if s.first_observation is not none else '—' }}</td>
+        <td data-label="Through">{{ s.last_real_observation if s.last_real_observation is not none else '—' }}</td>
+        <td data-label="Download">
+          <a href="/downloads/series/{{ s.series_id }}.csv">CSV</a> ·
+          <a href="/downloads/series/{{ s.series_id }}.xlsx">XLSX</a> ·
+          <a href="/downloads/series/{{ s.series_id }}.parquet">Parquet</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

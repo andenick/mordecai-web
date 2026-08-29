@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Code — Mordecai{% endblock %}
+{% block head %}
+  <script src="/static/_shared/ark-code.js" defer></script>
+{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>Code</h1>
+  <p class="ark-lede">Two bodies of code stand behind this site: the package build (in the code bundle) and the site itself (this FastAPI application). The bundle carries no credentials and no absolute paths, and it is MIT-licensed.</p>
+
+  <h2>Download the code bundle</h2>
+  <p>The <a href="{{ meta.bundles.code.href if meta.bundles and meta.bundles.code else '/data' }}">site code bundle</a>
+  is the tooling that turns the Mordecai data estate into what you are reading:
+  <code>tools/build_web_package.py</code> (up-converts the registry and its AnuData panels into the per-series chopped CSV/Parquet/XLSX trees, re-measures every row count and liveness endpoint from the files, regenerates the data dictionary and the manifest, and asserts the manifest against the disk in both directions),
+  <code>tools/build_bundles.py</code> (the reproducible zips), the FastAPI application, and the
+  templates.</p>
+
+  <h2>Rebuilding and checking the package</h2>
+  <div class="ark-code" data-arkcode data-filename="mordecai_rebuild" data-default="python">
+    <div class="ark-code-head"><span class="ark-code-path">Rebuild the package · verify the counts</span></div>
+    <pre data-lang="python"><code>{% filter forceescape %}{% raw %}# 1. re-chop + re-measure + regenerate dictionary and manifest, asserting both ways
+python tools/build_web_package.py --pkg /path/to/Mordecai_Web_v1.0.0
+
+# 2. read the counts back out of the manifest the build just wrote
+import json
+m = json.load(open("/path/to/Mordecai_Web_v1.0.0/WEB_MANIFEST.json", encoding="utf-8"))
+c = m["counts"]
+assert c["series_shipped"] == c["chopped_csv"] == c["chopped_parquet"] == c["chopped_xlsx"]
+# these are DELIBERATELY different -- do not "fix" them to match
+assert c["series_publish_true"] - c["known_gaps_publish_true"] == c["series_shipped"]
+print(c["categories_shipped"], c["series_shipped"], c["observations_total"]){% endraw %}{% endfilter %}</code></pre>
+    <pre data-lang="r"><code>{% filter forceescape %}{% raw %}# 1. rebuild (the builder is Python)
+system("python tools/build_web_package.py --pkg /path/to/Mordecai_Web_v1.0.0")
+
+# 2. read the counts back out of the manifest the build just wrote
+library(jsonlite)
+m <- fromJSON("/path/to/Mordecai_Web_v1.0.0/WEB_MANIFEST.json")
+c <- m$counts
+stopifnot(c$series_shipped == c$chopped_csv,
+          c$chopped_csv   == c$chopped_parquet,
+          c$chopped_csv   == c$chopped_xlsx)
+# these are DELIBERATELY different -- do not "fix" them to match
+c(c$categories_shipped, c$series_shipped, c$observations_total){% endraw %}{% endfilter %}</code></pre>
+  </div>
+
+  <h2>Reading a series</h2>
+  <p>Every series is one file, in three identical-row formats. Parquet is the fastest way in; the CSV is the same rows.</p>
+  <div class="ark-code" data-arkcode data-filename="mordecai_read_series" data-default="python">
+    <div class="ark-code-head"><span class="ark-code-path">D800 — Pink Sheet maize, monthly</span></div>
+    <pre data-lang="python"><code>{% filter forceescape %}{% raw %}import pandas as pd
+
+# Parquet (preferred) or CSV -- identical rows.
+d = pd.read_parquet("https://agriculture.heterodata.org/downloads/series/D800.parquet")
+
+# Monthly Pink Sheet prices: date is a YYYY-MM string, value is nominal USD/mt.
+print(d[["date", "value"]].tail())
+
+# Chart the cobweb frame against the other crops and cotton (its own unit):
+for sid in ("D801", "D802", "D803", "D807"):
+    s = pd.read_csv(f"https://agriculture.heterodata.org/downloads/series/{sid}.csv")
+    print(sid, s["value"].describe().loc[["min", "max"]].to_dict()){% endraw %}{% endfilter %}</code></pre>
+  </div>
+
+  <h2>The site smoke</h2>
+  <p><code>tools/smoke_counts.py</code> asserts COUNTS, not status codes — the estate lesson from a sibling site that returned HTTP 200 on every route while serving an empty catalogue. Run it against a package, or against a live deployment with <code>--base-url</code>:</p>
+  <div class="ark-code" data-arkcode data-filename="mordecai_smoke" data-default="python">
+    <div class="ark-code-head"><span class="ark-code-path">Count-asserting smoke</span></div>
+    <pre data-lang="python"><code>{% filter forceescape %}{% raw %}python tools/smoke_counts.py --pkg /path/to/Mordecai_Web_v1.0.0
+python tools/smoke_counts.py --pkg /path/to/Mordecai_Web_v1.0.0 \
+    --base-url https://agriculture.heterodata.org{% endraw %}{% endfilter %}</code></pre>
+  </div>
+</section>
+{% endblock %}

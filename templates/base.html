@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mordecai — Agriculture: Crops, Commodities, Farm Income &amp; Trade{% endblock %}</title>
+  <meta name="description" content="US and world agriculture as an economic system — crop yields, commodity price cycles, farm income, subsidies and agricultural trade, assembled from named public statistical sources and downloadable as CSV, XLSX and Parquet.">
+  {# Canonical address (P-4): the descriptive host, whichever hostname served
+     this request. Naming it here stops the trio pair from reading as duplicate
+     content. Built in app/chrome.py. #}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {# Arcanum Site Kit — vendored, no CDN and no runtime external call (D3). #}
+  <link rel="stylesheet" href="/static/_shared/arcanum.css">
+  <link rel="stylesheet" href="/static/_shared/theme.css">
+  <link rel="icon" href="/static/_shared/favicon.svg" type="image/svg+xml">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include "_shared/header.html" %}
+  <main id="ark-main" class="ark-main">
+    {% block content %}{% endblock %}
+  </main>
+  {# The Action Footer carries the compact Research Triad + Cite on EVERY page
+     (CODE_DATA_FIRST_STANDARD.md §B1.2 / D13 check (c)) above the mandated
+     dual-anchor colophon (heterodata.org AND nickanderson.us — D9 is a hard
+     gate and fails if either anchor is missing). #}
+  {% include "_shared/action-footer.html" %}
+  <script>
+    window.ARK_CONFIG = {
+      site_key: "{{ site_key }}",
+      dpr_url: "{{ dpr_url | default('/methodology', true) }}",
+      ecosystem_url: "/static/_shared/ecosystem.json"
+    };
+    window.ARK_TRACK = { site: "{{ site_key }}", endpoint: "/__track" };
+  </script>
+  <script src="/static/_shared/arcanum-chrome.js" defer></script>
+  <script src="/static/_shared/ark-triad.js" defer></script>
+</body>
+</html>

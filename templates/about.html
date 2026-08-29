@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About — Mordecai{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>About Mordecai</h1>
+  <p class="ark-lede">Mordecai is an agricultural-economics dataset, published as a site so the series can be read, charted and taken away. It is named for <strong>Mordecai Ezekiel</strong> (1899–1974), the USDA economist whose 1938 paper “The Cobweb Theorem” formalized what every farm family already knew: supply responds to last season's price, and the price then swings back — the boom-bust cycle that commodity markets replay generation after generation.</p>
+
+  <h2>The mission</h2>
+  <p>Mordecai measures US and world agriculture as an economic system — crop yields, commodity price cycles, farm income, subsidies, and agricultural trade — from named public statistical sources. It exists to let a reader see the cobweb dynamics Ezekiel formalized: supply responses that lag prices, and the price instability that follows. It serves agricultural-economics students, commodity analysts and food-system researchers who want harmonized NASS/FAOSTAT/ERS series with downloadable data and honest provenance — not a market advisory.</p>
+
+  <h2>In scope</h2>
+  <ul>
+    <li>The {{ meta.counts.categories_shipped }} shipped domains — from US crop production &amp; yields to commodity prices and trade flows (the full domain directory is on the <a href="/#domains">landing page</a>)</li>
+    <li>The observational record: NASS crops and livestock, FAOSTAT production and trade, ERS farm income and productivity, EWG subsidies, UN Comtrade flows, and the Pink Sheet commodity prices behind the <a href="/explore">price-cycle explorer</a></li>
+    <li>{{ meta.counts.series_shipped }} shipped series carrying {{ "{:,}".format(meta.counts.observations_total) }} observations, every one downloadable as published</li>
+  </ul>
+
+  <h2>Out of scope</h2>
+  <ul>
+    <li>Market advice, price forecasts, and our own modeling — the site presents observed series only</li>
+    <li>Blocked or incomplete sources as live coverage: {{ meta.counts.known_gaps_total }} registered series are known gaps named one by one on <a href="/methodology">Methodology</a> — the IMF commodity indices, FAS GATS, food CPI levels, and five more — never fabricated</li>
+    <li>Downstream food-industry data (restaurant, grocery, CPG) — that is <a href="https://foodberg.org">Foodberg</a>; the farm-gate→retail markup analysis is pending and is not served here</li>
+    <li>Server-side data refresh — the site serves a static publish package; refresh happens in the Mordecai pipeline</li>
+    <li>Subsidy recipient-level PII analysis beyond the published EWG aggregates</li>
+  </ul>
+
+  <h2>The sibling trio</h2>
+  <p>Mordecai is one of three sibling data sites in this corner of the estate: <strong>population</strong> (<a href="https://population.heterodata.org">Myrdal — population.heterodata.org</a>) and <strong>climate</strong> (<a href="https://climate.heterodata.org">Rachel — climate.heterodata.org</a>) complete the trio. Each is a separate dataset with its own sources and its own build; they cross-link, they do not share numbers.</p>
+
+  <h2>How to read the counts</h2>
+  <p>{{ meta.counts.series_registered }} series are registered in the registry of record; {{ meta.counts.series_publish_true }} carry <code>publish: true</code>; and {{ meta.counts.series_shipped }} actually shipped — the difference is {{ meta.counts.known_gaps_publish_true }} honest measured blockers plus {{ meta.counts.known_gaps_publish_false }} publish:false triage entries, every one named on
+  <a href="/methodology">Methodology</a>. The differences are reported as separate numbers, because silently merging them teaches a reader the wrong thing.</p>
+
+  <p class="ark-fineprint">An <a href="{{ hub_url }}">Arcanum Research</a> project, built on the Anu
+  Framework. Architect: <a href="{{ author_url }}">nickanderson.us</a>. Educational and research
+  dataset; cite per <a href="/downloads/CITATION.cff">CITATION.cff</a>; terms in
+  <a href="/downloads/TERMS.md">TERMS.md</a>.</p>
+</section>
+{% endblock %}

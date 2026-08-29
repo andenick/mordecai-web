@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ cat.display }} — Domains — Mordecai{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>{{ cat.display }}</h1>
+  <p class="ark-lede">One of Mordecai's {{ meta.counts.categories_shipped }} domains: {{ cat.series_count }} series{% if cat.blurb %} — {{ cat.blurb | lower }}{% endif %} Every series below is downloadable exactly as published.</p>
+
+  <h2>Series in this domain</h2>
+  <p class="ark-fineprint">“Through” is the <strong>last real observation in the file</strong>, not a declared end year. Units are the manifest's own strings, verbatim.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-cat-series">
+  <table data-arktable class="ark-table">
+    <caption id="cap-cat-series">{{ cat.series_count }} series in {{ cat.display }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">ID</th><th scope="col">Series</th><th scope="col">Units</th>
+        <th scope="col">Frequency</th><th scope="col">Rows</th>
+        <th scope="col">From</th><th scope="col">Through</th>
+        <th scope="col">Chartable</th><th scope="col">Download</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in cat_series %}
+      <tr>
+        <td data-label="ID"><code>{{ s.series_id }}</code></td>
+        <td data-label="Series">{{ s.display_name }}</td>
+        <td data-label="Units">{% if s.units %}{{ s.units }}{% else %}—{% endif %}{% if s.proxy %} <span class="ark-note">proxy</span>{% endif %}</td>
+        <td data-label="Frequency">{{ s.frequency }}</td>
+        <td data-label="Rows">{{ "{:,}".format(s.rows_data) }}</td>
+        <td data-label="From">{{ s.first_observation if s.first_observation is not none else '—' }}</td>
+        <td data-label="Through">{{ s.last_real_observation if s.last_real_observation is not none else '—' }}</td>
+        <td data-label="Chartable">{% if s.chartable %}<a href="/explore">yes — explore</a>{% else %}no — {{ s.kind | replace('_', ' ') }}{% endif %}</td>
+        <td data-label="Download">
+          <a href="/downloads/series/{{ s.series_id }}.csv">CSV</a> ·
+          <a href="/downloads/series/{{ s.series_id }}.xlsx">XLSX</a> ·
+          <a href="/downloads/series/{{ s.series_id }}.parquet">Parquet</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Original sources</h2>
+  <p>Defer to the named original source for each dataset. The authorities behind this domain, as published per series, are:</p>
+  <ul>
+    {% set seen = [] %}
+    {% for s in cat_series %}{% if s.source not in seen %}{% set _ = seen.append(s.source) %}<li>{{ s.source }}</li>{% endif %}{% endfor %}
+  </ul>
+  <p class="ark-fineprint">Full per-series provenance — publisher, retrieval channel and build step — is in <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>; the per-series dictionary is at <a href="/downloads/data_dictionary.csv">data_dictionary.csv</a>.</p>
+
+  <p class="ark-note">The data on this site is reconstructed for research transparency and education. It may lag official revisions or contain reconstruction error, and it is not a substitute for the original source. For authoritative figures, defer to the named original source for each dataset.</p>
+</section>
+{% endblock %}

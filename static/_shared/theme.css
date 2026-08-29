@@ -1,0 +1,39 @@
+/* Mordecai — site accent (Arcanum Site Kit override file).
+   Line 1 is the sanctioned per-site override: ONE accent, matching this site's
+   ecosystem.json entry. #78350f (soil brown) is the SITE_SPEC accent, verified
+   unused across the existing ecosystem entries — distinct from volcker #b8860b
+   gold and erwin #4b5320 olive. */
+:root { --ark-accent: #78350f; --ark-accent-soft: #92400e; }
+
+/* ---------------------------------------------------------------------------
+   Three layout utilities the kit does not yet ship. Every value derives from
+   an --ark-* token (D10: no hardcoded light-mode colours; both themes follow the
+   toggle automatically because the tokens do). Flagged to Carson as a kit gap:
+   inherited verbatim from the myrdal scaffold's theme.css (kit debt note there).
+   When the kit gains these classes, delete this block rather than diverge.
+   --------------------------------------------------------------------------- */
+.ark-fineprint {
+  font-size: var(--ark-text-sm);
+  color: var(--ark-fg-dim);
+  max-width: 78ch;
+}
+.ark-explore-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ark-space-2);
+  margin: var(--ark-space-4) 0;
+}
+.ark-explore-controls label {
+  font-size: var(--ark-text-sm);
+  color: var(--ark-fg-dim);
+}
+.ark-explore-controls select {
+  background: var(--ark-bg-soft);
+  color: var(--ark-fg);
+  border: 1px solid var(--ark-line);
+  border-radius: var(--ark-radius);
+  padding: .4rem .6rem;
+  font: inherit;
+  max-width: 100%;
+}
