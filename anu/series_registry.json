@@ -1,0 +1,2684 @@
+{
+  "project": "Mordecai",
+  "created": "2026-07-12",
+  "updated": "2026-08-31",
+  "description": "Agricultural economics data covering US crop yields, commodity prices, farm income, subsidies, trade, and global agricultural production. Built from USDA NASS QuickStats, FAO FAOSTAT, USDA ERS, EWG Farm Subsidy Database, World Bank Pink Sheet, IMF PCPS, UN Comtrade, and USDA FAS GATS.",
+  "replication_package": {
+    "path": "anu/",
+    "generated": "2026-08-31",
+    "note": "Public replication package. scripts/ fetch from public sources and build the panels the registry points at; dpr/ documents provenance per source; data/ is produced by the scripts and not committed. quality.status 'known_issues' marks the 15 documented gaps (no fabricated substitutes)."
+  },
+  "counts": {
+    "primary_D": 80,
+    "extra_XS": 0,
+    "shipped": 65,
+    "known_gaps": 15
+  },
+  "series": [
+    {
+      "series_id": "D001",
+      "display_name": "US Corn Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > CORN > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "bushels_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "corn",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D002",
+      "display_name": "US Corn Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > CORN > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "bushels",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_CORN.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "corn",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D003",
+      "display_name": "US Corn Area Planted — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > CORN > AREA PLANTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Acreage series for consolidation analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1926,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_CORN_AREA_PLANTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "corn",
+      "statistic_type": "area_planted",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D004",
+      "display_name": "US Corn Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > CORN > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_CORN_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "corn",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D005",
+      "display_name": "US Corn Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > CORN > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_bushel",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_CORN_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "corn",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D006",
+      "display_name": "US Soybeans Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > SOYBEANS > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "bushels_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1924,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "soybeans",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D007",
+      "display_name": "US Soybeans Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > SOYBEANS > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "bushels",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1924,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_SOYBEANS.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "soybeans",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D008",
+      "display_name": "US Soybeans Area Planted — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > SOYBEANS > AREA PLANTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Acreage series for consolidation analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1924,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_SOYBEANS_AREA_PLANTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "soybeans",
+      "statistic_type": "area_planted",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D009",
+      "display_name": "US Soybeans Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > SOYBEANS > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1924,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_SOYBEANS_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "soybeans",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D010",
+      "display_name": "US Soybeans Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > SOYBEANS > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_bushel",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1913,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_SOYBEANS_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "soybeans",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D011",
+      "display_name": "US Wheat Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > WHEAT > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "bushels_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "wheat",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D012",
+      "display_name": "US Wheat Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > WHEAT > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "bushels",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_WHEAT.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "wheat",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D013",
+      "display_name": "US Wheat Area Planted — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > WHEAT > AREA PLANTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Acreage series for consolidation analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1919,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_WHEAT_AREA_PLANTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "wheat",
+      "statistic_type": "area_planted",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D014",
+      "display_name": "US Wheat Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > WHEAT > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_WHEAT_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "wheat",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D015",
+      "display_name": "US Wheat Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > WHEAT > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_bushel",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_WHEAT_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "wheat",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D016",
+      "display_name": "US Cotton Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > COTTON > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "pounds_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "cotton",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D017",
+      "display_name": "US Cotton Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > COTTON > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "bales_480lb",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_COTTON.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "cotton",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D018",
+      "display_name": "US Cotton Area Planted — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > COTTON > AREA PLANTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Acreage series for consolidation analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1909,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_COTTON_AREA_PLANTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "cotton",
+      "statistic_type": "area_planted",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D019",
+      "display_name": "US Cotton Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > COTTON > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_COTTON_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "cotton",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D020",
+      "display_name": "US Cotton Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > COTTON > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_pound",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1876,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_COTTON_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "cotton",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D021",
+      "display_name": "US Rice Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > RICE > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "pounds_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1895,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "rice",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D022",
+      "display_name": "US Rice Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > RICE > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "cwt",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1895,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_RICE.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "rice",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D023",
+      "display_name": "US Rice Area Planted — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > RICE > AREA PLANTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Acreage series for consolidation analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1929,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_RICE_AREA_PLANTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "rice",
+      "statistic_type": "area_planted",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D024",
+      "display_name": "US Rice Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > RICE > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1895,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_RICE_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "rice",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D025",
+      "display_name": "US Rice Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > RICE > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_cwt",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1904,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_RICE_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "rice",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D026",
+      "display_name": "US Hay Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > HAY > YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "units_original": "tons_per_acre",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary US yield series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "hay",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D027",
+      "display_name": "US Hay Production — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > HAY > PRODUCTION > NATIONAL",
+      "units": "tonnes",
+      "units_original": "tons",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/processed/nass_crops_HAY.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "hay",
+      "statistic_type": "production",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D028",
+      "display_name": "US Hay Area Harvested — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > HAY > AREA HARVESTED > NATIONAL",
+      "units": "hectares",
+      "units_original": "acres",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Harvested acreage for yield calculations",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_HAY_AREA_HARVESTED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "hay",
+      "statistic_type": "area_harvested",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D029",
+      "display_name": "US Hay Price Received — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > HAY > PRICE RECEIVED > NATIONAL",
+      "units": "usd_per_ton",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Farm-gate price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1866,
+      "observation_end": 2025,
+      "file_path": "data/raw/nass/nass_HAY_PRICE_RECEIVED_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "hay",
+      "statistic_type": "price",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L01_nass_crops.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D030",
+      "display_name": "US All Crops Program Yield — National Average",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > CROPS > ALL > PROGRAM YIELD > NATIONAL",
+      "units": "tonnes_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Aggregate yield measure",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1975,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_yields_us.csv",
+      "dpr_reference": "DPR_01_NASS_QuickStats.md",
+      "category": "nass_crops",
+      "commodity": "all_crops",
+      "statistic_type": "yield",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "registry commodity 'all_crops' has no rows: panel_yields_us.csv holds only CORN/COTTON/HAY/RICE/SOYBEANS/WHEAT, and no CROP TOTALS national yield exists anywhere in the NASS extract"
+      },
+      "scripts": [
+        "L01_nass_crops.py",
+        "P01_annual_yields.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D100",
+      "display_name": "US Cattle Inventory — National Total",
+      "source": "USDA NASS QuickStats",
+      "source_table": "SURVEY > ANIMALS & PRODUCTS > CATTLE > INVENTORY > NATIONAL",
+      "units": "head",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary livestock series for cobweb analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1867,
+      "observation_end": 2026,
+      "file_path": "data/raw/nass/nass_CATTLE_INVENTORY_NATIONAL_20260707.json",
+      "dpr_reference": "DPR_02_NASS_Livestock.md",
+      "category": "nass_livestock",
+      "commodity": "cattle",
+      "statistic_type": "inventory",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L02_nass_livestock.py"
+      ],
+      "source_url": "https://quickstats.nass.usda.gov/"
+    },
+    {
+      "series_id": "D400",
+      "display_name": "Global Maize Yield — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Maize > Yield",
+      "units": "tonnes_per_hectare",
+      "units_original": "hectograms_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global yield series for cross-country comparison",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "maize",
+      "statistic_type": "yield",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D401",
+      "display_name": "Global Wheat Yield — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Wheat > Yield",
+      "units": "tonnes_per_hectare",
+      "units_original": "hectograms_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global yield series for cross-country comparison",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "wheat",
+      "statistic_type": "yield",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D402",
+      "display_name": "Global Rice Yield — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Rice > Yield",
+      "units": "tonnes_per_hectare",
+      "units_original": "hectograms_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global yield series for cross-country comparison",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "rice",
+      "statistic_type": "yield",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D403",
+      "display_name": "Global Soybeans Yield — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Soybeans > Yield",
+      "units": "tonnes_per_hectare",
+      "units_original": "hectograms_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global yield series for cross-country comparison",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "soybeans",
+      "statistic_type": "yield",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D404",
+      "display_name": "Global Barley Yield — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Barley > Yield",
+      "units": "tonnes_per_hectare",
+      "units_original": "hectograms_per_hectare",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global yield series for cross-country comparison",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "barley",
+      "statistic_type": "yield",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D405",
+      "display_name": "Global Maize Production — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Maize > Production",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "maize",
+      "statistic_type": "production",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D406",
+      "display_name": "Global Wheat Production — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Wheat > Production",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "wheat",
+      "statistic_type": "production",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D407",
+      "display_name": "Global Rice Production — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Rice > Production",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "rice",
+      "statistic_type": "production",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D408",
+      "display_name": "Global Soybeans Production — All Countries",
+      "source": "FAO FAOSTAT",
+      "source_table": "QCL > Production > Crops Primary > Soybeans > Production",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global production series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_crop_production.csv",
+      "dpr_reference": "DPR_03_FAO_FAOSTAT.md",
+      "category": "fao_production",
+      "commodity": "soybeans",
+      "statistic_type": "production",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L03_fao_faostat.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data"
+    },
+    {
+      "series_id": "D409",
+      "display_name": "Global Agricultural Trade — Exports",
+      "source": "FAO FAOSTAT Trade",
+      "source_table": "TCL > Trade > Crops and Livestock Products > Export Quantity",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global trade series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_ag_trade.csv",
+      "dpr_reference": "DPR_04_FAO_Trade.md",
+      "category": "fao_trade",
+      "statistic_type": "export_quantity",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L04_fao_trade.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data/TCL"
+    },
+    {
+      "series_id": "D410",
+      "display_name": "Global Agricultural Trade — Imports",
+      "source": "FAO FAOSTAT Trade",
+      "source_table": "TCL > Trade > Crops and Livestock Products > Import Quantity",
+      "units": "tonnes",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Global trade series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1961,
+      "observation_end": 2020,
+      "file_path": "data/processed/fao_ag_trade.csv",
+      "dpr_reference": "DPR_04_FAO_Trade.md",
+      "category": "fao_trade",
+      "statistic_type": "import_quantity",
+      "geography": "Global",
+      "geography_level": "country",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L04_fao_trade.py"
+      ],
+      "source_url": "https://www.fao.org/faostat/en/#data/TCL"
+    },
+    {
+      "series_id": "D600",
+      "display_name": "US Farm Income — Cash Receipts (Crops & Livestock)",
+      "source": "USDA ERS Farm Income and Wealth Statistics",
+      "source_table": "Table 1 > Cash Receipts > All Commodities",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary farm income series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1910,
+      "observation_end": 2026,
+      "file_path": "data/processed/ers_farm_income_national.csv",
+      "dpr_reference": "DPR_05_ERS_Farm_Income.md",
+      "category": "ers_farm_income",
+      "statistic_type": "cash_receipts",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L05_ers_farm_income.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics"
+    },
+    {
+      "series_id": "D601",
+      "display_name": "US Farm Income — Net Cash Farm Income",
+      "source": "USDA ERS Farm Income and Wealth Statistics",
+      "source_table": "Table 1 > Net Cash Farm Income",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Key profitability measure",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1910,
+      "observation_end": 2026,
+      "file_path": "data/processed/ers_farm_income_national.csv",
+      "dpr_reference": "DPR_05_ERS_Farm_Income.md",
+      "category": "ers_farm_income",
+      "statistic_type": "net_cash_farm_income",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L05_ers_farm_income.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics"
+    },
+    {
+      "series_id": "D602",
+      "display_name": "US Farm Income — Net Farm Income",
+      "source": "USDA ERS Farm Income and Wealth Statistics",
+      "source_table": "Table 1 > Net Farm Income",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Comprehensive income measure including inventory adjustments",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1910,
+      "observation_end": 2026,
+      "file_path": "data/processed/ers_farm_income_national.csv",
+      "dpr_reference": "DPR_05_ERS_Farm_Income.md",
+      "category": "ers_farm_income",
+      "statistic_type": "net_farm_income",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L05_ers_farm_income.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics"
+    },
+    {
+      "series_id": "D603",
+      "display_name": "US Farm Income — Total Expenses",
+      "source": "USDA ERS Farm Income and Wealth Statistics",
+      "source_table": "Table 1 > Total Expenses",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Production cost series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1910,
+      "observation_end": 2026,
+      "file_path": "data/processed/ers_farm_income_national.csv",
+      "dpr_reference": "DPR_05_ERS_Farm_Income.md",
+      "category": "ers_farm_income",
+      "statistic_type": "total_expenses",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L05_ers_farm_income.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics"
+    },
+    {
+      "series_id": "D604",
+      "display_name": "US Farm Income — Government Payments",
+      "source": "USDA ERS Farm Income and Wealth Statistics",
+      "source_table": "Table 1 > Government Payments",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Subsidy and support payments",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1933,
+      "observation_end": 2026,
+      "file_path": "data/processed/ers_farm_income_national.csv",
+      "dpr_reference": "DPR_05_ERS_Farm_Income.md",
+      "category": "ers_farm_income",
+      "statistic_type": "government_payments",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L05_ers_farm_income.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics"
+    },
+    {
+      "series_id": "D650",
+      "display_name": "US Agricultural Total Factor Productivity — National Index",
+      "source": "USDA ERS Agricultural Productivity",
+      "source_table": "National TFP Index",
+      "units": "index_1948=100",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary productivity measure",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1948,
+      "observation_end": 2021,
+      "file_path": "data/raw/ers/ers_productivity_national.csv",
+      "dpr_reference": "DPR_06_ERS_Productivity.md",
+      "category": "ers_productivity",
+      "statistic_type": "tfp_index",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L06_ers_productivity.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/agricultural-productivity-in-the-us"
+    },
+    {
+      "series_id": "D651",
+      "display_name": "US Agricultural Labor Productivity — National Index",
+      "source": "USDA ERS Agricultural Productivity",
+      "source_table": "National Labor Productivity Index",
+      "units": "index_1948=100",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Labor-specific productivity",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1948,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_productivity_national.csv",
+      "dpr_reference": "DPR_06_ERS_Productivity.md",
+      "category": "ers_productivity",
+      "statistic_type": "labor_productivity",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "ers_productivity_national.csv has no labor-productivity attribute (input/output indices and TFP only); deriving one would change construction from 'direct' to a formula"
+      },
+      "scripts": [
+        "L06_ers_productivity.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/agricultural-productivity-in-the-us"
+    },
+    {
+      "series_id": "D652",
+      "display_name": "US Agricultural Capital Productivity — National Index",
+      "source": "USDA ERS Agricultural Productivity",
+      "source_table": "National Capital Productivity Index",
+      "units": "index_1948=100",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Capital-specific productivity",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1948,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_productivity_national.csv",
+      "dpr_reference": "DPR_06_ERS_Productivity.md",
+      "category": "ers_productivity",
+      "statistic_type": "capital_productivity",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "ers_productivity_national.csv has no capital-productivity attribute (input/output indices and TFP only); deriving one would change construction from 'direct' to a formula"
+      },
+      "scripts": [
+        "L06_ers_productivity.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/agricultural-productivity-in-the-us"
+    },
+    {
+      "series_id": "D653",
+      "display_name": "US Agricultural Total Factor Productivity — State-Level",
+      "source": "USDA ERS Agricultural Productivity",
+      "source_table": "State TFP Index",
+      "units": "index_1998=100",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "State-level productivity for convergence analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_productivity_state.csv",
+      "dpr_reference": "DPR_06_ERS_Productivity.md",
+      "category": "ers_productivity",
+      "statistic_type": "tfp_index",
+      "geography": "United States",
+      "geography_level": "state",
+      "quality": {
+        "status": "known_issues",
+        "notes": "unit mismatch: registry units 'index_1998=100' but ers_productivity_state.csv stores 'TFP index (AL 1996 = 1)' (48 states, 1960-2015); no documented conversion exists and per-state rebasing would misstate the base"
+      },
+      "scripts": [
+        "L06_ers_productivity.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/agricultural-productivity-in-the-us"
+    },
+    {
+      "series_id": "D700",
+      "display_name": "US Food CPI — All Food",
+      "source": "USDA ERS Food Price Outlook",
+      "source_table": "Food CPI > All Food",
+      "units": "index_1982_84=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary food price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1974,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_food_cpi_current_2023_2026.csv",
+      "dpr_reference": "DPR_07_ERS_Food_Prices.md",
+      "category": "ers_food_prices",
+      "statistic_type": "cpi",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "the ERS Food Price Outlook extract contains percent changes only — no CPI index levels (1982-84=100) and no monthly 1974-2024 history; registry file_path 'ers_food_cpi_current_2023_2026.csv' resolves to the current-release summary table"
+      },
+      "scripts": [
+        "L07_ers_food_prices.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/food-price-outlook"
+    },
+    {
+      "series_id": "D701",
+      "display_name": "US Food CPI — Food at Home",
+      "source": "USDA ERS Food Price Outlook",
+      "source_table": "Food CPI > Food at Home (Grocery)",
+      "units": "index_1982_84=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Grocery store prices",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1974,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_food_cpi_current_2023_2026.csv",
+      "dpr_reference": "DPR_07_ERS_Food_Prices.md",
+      "category": "ers_food_prices",
+      "statistic_type": "cpi",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "the ERS Food Price Outlook extract contains percent changes only — no CPI index levels (1982-84=100) and no monthly 1974-2024 history; registry file_path 'ers_food_cpi_current_2023_2026.csv' resolves to the current-release summary table"
+      },
+      "scripts": [
+        "L07_ers_food_prices.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/food-price-outlook"
+    },
+    {
+      "series_id": "D702",
+      "display_name": "US Food CPI — Cereals and Bakery Products",
+      "source": "USDA ERS Food Price Outlook",
+      "source_table": "Food CPI > Cereals and Bakery Products",
+      "units": "index_1982_84=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Grain-based food prices for pass-through analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1974,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_food_cpi_current_2023_2026.csv",
+      "dpr_reference": "DPR_07_ERS_Food_Prices.md",
+      "category": "ers_food_prices",
+      "statistic_type": "cpi",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "the ERS Food Price Outlook extract contains percent changes only — no CPI index levels (1982-84=100) and no monthly 1974-2024 history; registry file_path 'ers_food_cpi_current_2023_2026.csv' resolves to the current-release summary table"
+      },
+      "scripts": [
+        "L07_ers_food_prices.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/food-price-outlook"
+    },
+    {
+      "series_id": "D703",
+      "display_name": "US Food CPI — Meats",
+      "source": "USDA ERS Food Price Outlook",
+      "source_table": "Food CPI > Meats",
+      "units": "index_1982_84=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Meat price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1974,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_food_cpi_current_2023_2026.csv",
+      "dpr_reference": "DPR_07_ERS_Food_Prices.md",
+      "category": "ers_food_prices",
+      "statistic_type": "cpi",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "the ERS Food Price Outlook extract contains percent changes only — no CPI index levels (1982-84=100) and no monthly 1974-2024 history; registry file_path 'ers_food_cpi_current_2023_2026.csv' resolves to the current-release summary table"
+      },
+      "scripts": [
+        "L07_ers_food_prices.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/food-price-outlook"
+    },
+    {
+      "series_id": "D704",
+      "display_name": "US Food CPI — Dairy Products",
+      "source": "USDA ERS Food Price Outlook",
+      "source_table": "Food CPI > Dairy Products",
+      "units": "index_1982_84=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Dairy price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1974,
+      "observation_end": 2024,
+      "file_path": "data/raw/ers/ers_food_cpi_current_2023_2026.csv",
+      "dpr_reference": "DPR_07_ERS_Food_Prices.md",
+      "category": "ers_food_prices",
+      "statistic_type": "cpi",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "the ERS Food Price Outlook extract contains percent changes only — no CPI index levels (1982-84=100) and no monthly 1974-2024 history; registry file_path 'ers_food_cpi_current_2023_2026.csv' resolves to the current-release summary table"
+      },
+      "scripts": [
+        "L07_ers_food_prices.py"
+      ],
+      "source_url": "https://www.ers.usda.gov/data-products/food-price-outlook"
+    },
+    {
+      "series_id": "D750",
+      "display_name": "US Farm Subsidies — Total Payments",
+      "source": "EWG Farm Subsidy Database (OpenSubsidies.org)",
+      "source_table": "Subsidy Payments > Total",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary subsidy series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2017,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_subsidies.csv",
+      "dpr_reference": "DPR_08_EWG_Subsidies.md",
+      "category": "ewg_subsidies",
+      "statistic_type": "total_payments",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L08_subsidies.py",
+        "P05_subsidy_distribution.py"
+      ],
+      "source_url": "https://www.opensubsidies.org/"
+    },
+    {
+      "series_id": "D751",
+      "display_name": "US Farm Subsidies — Count of Recipients",
+      "source": "EWG Farm Subsidy Database (OpenSubsidies.org)",
+      "source_table": "Subsidy Payments > Recipient Count",
+      "units": "count",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Number of subsidy recipients",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2017,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_subsidies.csv",
+      "dpr_reference": "DPR_08_EWG_Subsidies.md",
+      "category": "ewg_subsidies",
+      "statistic_type": "recipient_count",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L08_subsidies.py",
+        "P05_subsidy_distribution.py"
+      ],
+      "source_url": "https://www.opensubsidies.org/"
+    },
+    {
+      "series_id": "D752",
+      "display_name": "US Farm Subsidies — Commodity Programs (ARC/PLC)",
+      "source": "EWG Farm Subsidy Database (OpenSubsidies.org)",
+      "source_table": "Subsidy Payments > Commodity Programs",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "ARC-CO, PLC, and ARC-Individual programs",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2017,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_subsidies.csv",
+      "dpr_reference": "DPR_08_EWG_Subsidies.md",
+      "category": "ewg_subsidies",
+      "statistic_type": "commodity_programs",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L08_subsidies.py",
+        "P05_subsidy_distribution.py"
+      ],
+      "source_url": "https://www.opensubsidies.org/"
+    },
+    {
+      "series_id": "D753",
+      "display_name": "US Farm Subsidies — Crop Insurance Premiums",
+      "source": "EWG Farm Subsidy Database (OpenSubsidies.org)",
+      "source_table": "Subsidy Payments > Crop Insurance",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Federal crop insurance subsidies",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2017,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_subsidies.csv",
+      "dpr_reference": "DPR_08_EWG_Subsidies.md",
+      "category": "ewg_subsidies",
+      "statistic_type": "crop_insurance",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "known_issues",
+        "notes": "no crop-insurance program records in the EWG OpenSubsidies extract (50 programs, none from the DPR_08 crop-insurance category — that database is not covered by this API extract)"
+      },
+      "scripts": [
+        "L08_subsidies.py",
+        "P05_subsidy_distribution.py"
+      ],
+      "source_url": "https://www.opensubsidies.org/"
+    },
+    {
+      "series_id": "D754",
+      "display_name": "US Farm Subsidies — Conservation Programs",
+      "source": "EWG Farm Subsidy Database (OpenSubsidies.org)",
+      "source_table": "Subsidy Payments > Conservation",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "CRP, EQIP, and other conservation programs",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2017,
+      "observation_end": 2025,
+      "file_path": "data/processed/panel_subsidies.csv",
+      "dpr_reference": "DPR_08_EWG_Subsidies.md",
+      "category": "ewg_subsidies",
+      "statistic_type": "conservation",
+      "geography": "United States",
+      "geography_level": "national",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L08_subsidies.py",
+        "P05_subsidy_distribution.py"
+      ],
+      "source_url": "https://www.opensubsidies.org/"
+    },
+    {
+      "series_id": "D800",
+      "display_name": "World Bank Commodity Price — Maize",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Maize",
+      "units": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "maize",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D801",
+      "display_name": "World Bank Commodity Price — Wheat",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Wheat",
+      "units": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "wheat",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D802",
+      "display_name": "World Bank Commodity Price — Rice",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Rice, Thai 5% Broken",
+      "units": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "rice",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D803",
+      "display_name": "World Bank Commodity Price — Soybeans",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Soybeans",
+      "units": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "soybeans",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D804",
+      "display_name": "World Bank Commodity Price — Soybean Oil",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Soybean Oil",
+      "units": "usd_per_metric_ton",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "soybean_oil",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D805",
+      "display_name": "World Bank Commodity Price — Sugar",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Sugar, World",
+      "units": "usd_per_kg",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "sugar",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D806",
+      "display_name": "World Bank Commodity Price — Coffee",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Coffee, Other Mild Arabicas",
+      "units": "usd_per_kg",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "coffee",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D807",
+      "display_name": "World Bank Commodity Price — Cotton",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Cotton, Index A",
+      "units": "usd_per_kg",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "cotton",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D808",
+      "display_name": "World Bank Commodity Price — Banana",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Banana, Europe",
+      "units": "usd_per_kg",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Primary global commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1997,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "banana",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D809",
+      "display_name": "World Bank Commodity Price — Beef",
+      "source": "World Bank Pink Sheet",
+      "source_table": "Commodity Prices > Beef",
+      "units": "usd_per_kg",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Livestock commodity price series",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1960,
+      "observation_end": 2026,
+      "file_path": "data/processed/panel_commodity_prices.csv",
+      "dpr_reference": "DPR_09_WB_Commodities.md",
+      "category": "wb_commodities",
+      "commodity": "beef",
+      "statistic_type": "price",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L09_wb_commodity.py",
+        "P04_commodity_prices.py"
+      ],
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+      "series_id": "D850",
+      "display_name": "IMF Primary Commodity Price Index — Food",
+      "source": "IMF Primary Commodity Price System",
+      "source_table": "Commodity Price Indices > Food",
+      "units": "index_2016=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": false,
+      "triage": {
+        "verdict": "deferred",
+        "reason": "DNS resolution failure during initial load; World Bank Pink Sheet used as substitute (per D007)",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1980,
+      "observation_end": 2024,
+      "file_path": "",
+      "dpr_reference": "DPR_10_IMF_Commodities.md",
+      "category": "imf_commodities",
+      "statistic_type": "price_index",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "known_issues",
+        "notes": "publish:false — DNS resolution failure during initial load; World Bank Pink Sheet used as substitute (per D007)"
+      },
+      "scripts": [
+        "L10_imf_commodity.py"
+      ],
+      "source_url": "https://www.imf.org/en/Research/commodity-prices"
+    },
+    {
+      "series_id": "D851",
+      "display_name": "IMF Primary Commodity Price Index — Beverages",
+      "source": "IMF Primary Commodity Price System",
+      "source_table": "Commodity Price Indices > Beverages",
+      "units": "index_2016=100",
+      "frequency": "monthly",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": false,
+      "triage": {
+        "verdict": "deferred",
+        "reason": "DNS resolution failure during initial load; World Bank Pink Sheet used as substitute (per D007)",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1980,
+      "observation_end": 2024,
+      "file_path": "",
+      "dpr_reference": "DPR_10_IMF_Commodities.md",
+      "category": "imf_commodities",
+      "statistic_type": "price_index",
+      "geography": "Global",
+      "geography_level": "international",
+      "quality": {
+        "status": "known_issues",
+        "notes": "publish:false — DNS resolution failure during initial load; World Bank Pink Sheet used as substitute (per D007)"
+      },
+      "scripts": [
+        "L10_imf_commodity.py"
+      ],
+      "source_url": "https://www.imf.org/en/Research/commodity-prices"
+    },
+    {
+      "series_id": "D900",
+      "display_name": "UN Comtrade Agricultural Trade — US Exports",
+      "source": "UN Comtrade",
+      "source_table": "Trade > Agricultural HS 01-24 > United States > Exports",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "US agricultural exports by partner",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2000,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_trade.csv",
+      "dpr_reference": "DPR_11_Comtrade.md",
+      "category": "comtrade_agricultural",
+      "statistic_type": "export_value",
+      "geography": "United States",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L11_comtrade_ag.py",
+        "P08_ag_trade_flows.py"
+      ],
+      "source_url": "https://comtradeapi.un.org/"
+    },
+    {
+      "series_id": "D901",
+      "display_name": "UN Comtrade Agricultural Trade — US Imports",
+      "source": "UN Comtrade",
+      "source_table": "Trade > Agricultural HS 01-24 > United States > Imports",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "US agricultural imports by partner",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2000,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_trade.csv",
+      "dpr_reference": "DPR_11_Comtrade.md",
+      "category": "comtrade_agricultural",
+      "statistic_type": "import_value",
+      "geography": "United States",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L11_comtrade_ag.py",
+        "P08_ag_trade_flows.py"
+      ],
+      "source_url": "https://comtradeapi.un.org/"
+    },
+    {
+      "series_id": "D902",
+      "display_name": "UN Comtrade Agricultural Trade — China Exports",
+      "source": "UN Comtrade",
+      "source_table": "Trade > Agricultural HS 01-24 > China > Exports",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "China agricultural exports for trade network analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2000,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_trade.csv",
+      "dpr_reference": "DPR_11_Comtrade.md",
+      "category": "comtrade_agricultural",
+      "statistic_type": "export_value",
+      "geography": "China",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L11_comtrade_ag.py",
+        "P08_ag_trade_flows.py"
+      ],
+      "source_url": "https://comtradeapi.un.org/"
+    },
+    {
+      "series_id": "D903",
+      "display_name": "UN Comtrade Agricultural Trade — Brazil Exports",
+      "source": "UN Comtrade",
+      "source_table": "Trade > Agricultural HS 01-24 > Brazil > Exports",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "Brazil agricultural exports for trade network analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2000,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_trade.csv",
+      "dpr_reference": "DPR_11_Comtrade.md",
+      "category": "comtrade_agricultural",
+      "statistic_type": "export_value",
+      "geography": "Brazil",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "verified",
+        "notes": "Shipped: measured from source files during the web-package build (per-series rows recorded in the site's PROVENANCE.csv)."
+      },
+      "scripts": [
+        "L11_comtrade_ag.py",
+        "P08_ag_trade_flows.py"
+      ],
+      "source_url": "https://comtradeapi.un.org/"
+    },
+    {
+      "series_id": "D904",
+      "display_name": "UN Comtrade Agricultural Trade — EU-27 Exports",
+      "source": "UN Comtrade",
+      "source_table": "Trade > Agricultural HS 01-24 > European Union > Exports",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": true,
+      "triage": {
+        "verdict": "approved",
+        "reason": "EU agricultural exports for trade network analysis",
+        "date": "2026-07-12"
+      },
+      "observation_start": 2000,
+      "observation_end": 2024,
+      "file_path": "data/processed/panel_trade.csv",
+      "dpr_reference": "DPR_11_Comtrade.md",
+      "category": "comtrade_agricultural",
+      "statistic_type": "export_value",
+      "geography": "European Union",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "known_issues",
+        "notes": "reporter 'European Union (EU-27)' absent from panel_trade.csv (13 reporters present, no EU aggregate)"
+      },
+      "scripts": [
+        "L11_comtrade_ag.py",
+        "P08_ag_trade_flows.py"
+      ],
+      "source_url": "https://comtradeapi.un.org/"
+    },
+    {
+      "series_id": "D950",
+      "display_name": "USDA FAS GATS — US Agricultural Exports (All Partners)",
+      "source": "USDA FAS Global Agricultural Trade System",
+      "source_table": "GATS > US Agricultural Exports > All Partners",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": false,
+      "triage": {
+        "verdict": "pending",
+        "reason": "No data downloaded; loader L13 not yet executed (gated by FAS API key availability)",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1989,
+      "observation_end": 2024,
+      "file_path": "",
+      "dpr_reference": "DPR_13_FAS_GATS.md",
+      "category": "fas_gats",
+      "statistic_type": "export_value",
+      "geography": "United States",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "known_issues",
+        "notes": "publish:false — No data downloaded; loader L13 not yet executed (gated by FAS API key availability)"
+      },
+      "scripts": [
+        "L13_fas_gats.py"
+      ],
+      "source_url": "https://apps.fas.usda.gov/gats/"
+    },
+    {
+      "series_id": "D951",
+      "display_name": "USDA FAS GATS — US Agricultural Imports (All Partners)",
+      "source": "USDA FAS Global Agricultural Trade System",
+      "source_table": "GATS > US Agricultural Imports > All Partners",
+      "units": "thousands_usd",
+      "frequency": "annual",
+      "content_type": "time_series",
+      "construction": "direct",
+      "publish": false,
+      "triage": {
+        "verdict": "pending",
+        "reason": "No data downloaded; loader L13 not yet executed (gated by FAS API key availability)",
+        "date": "2026-07-12"
+      },
+      "observation_start": 1989,
+      "observation_end": 2024,
+      "file_path": "",
+      "dpr_reference": "DPR_13_FAS_GATS.md",
+      "category": "fas_gats",
+      "statistic_type": "import_value",
+      "geography": "United States",
+      "geography_level": "bilateral",
+      "quality": {
+        "status": "known_issues",
+        "notes": "publish:false — No data downloaded; loader L13 not yet executed (gated by FAS API key availability)"
+      },
+      "scripts": [
+        "L13_fas_gats.py"
+      ],
+      "source_url": "https://apps.fas.usda.gov/gats/"
+    }
+  ]
+}
