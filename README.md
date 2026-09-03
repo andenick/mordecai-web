@@ -1,6 +1,6 @@
-# Mordecai-web — source for mordecai.heterodata.org (agriculture.heterodata.org)
+# Mordecai-web — source for agriculture.heterodata.org (agriculture.heterodata.org)
 
-Source for **[mordecai.heterodata.org (agriculture.heterodata.org)](https://mordecai.heterodata.org)** — the agriculture site: five-crop price cycles and long-run commodity series. FastAPI app + Dockerfile + compose; the generated data
+Source for **[agriculture.heterodata.org (agriculture.heterodata.org)](https://agriculture.heterodata.org)** — the agriculture site: five-crop price cycles and long-run commodity series. FastAPI app + Dockerfile + compose; the generated data
 package mounts read-only (never ETL on the host). Health endpoint is **count-bearing** — a bare
 200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
 missing.
