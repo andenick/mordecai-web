@@ -1,6 +1,6 @@
 """app/package.py — the ONE place the Mordecai data root is resolved.
 
-Structural inheritance (erwin defect ERW-2, 2026-07-28): erwin resolved its
+Structural inheritance (a sibling-site defect, 2026-07-28): that site resolved its
 data root in TWO modules, so every page returned HTTP 200 while the site served
 nothing. The remedy is that there is only ONE ``os.environ`` read for the data
 root anywhere under ``app/`` — this one. ``tests/test_structure.py`` fails the
@@ -153,7 +153,7 @@ def _load_manifest_cached(mtime: float) -> dict:
     data["available"] = True
     # `by_id` lets a TEMPLATE cite a per-series fact (e.g. how far D800 really
     # runs) without a literal being typed into the HTML — a number typed once
-    # and then the data moved underneath it is how erwin's README came to
+    # and then the data moved underneath it is how a sibling site's README came to
     # contradict itself.
     data["by_id"] = {s["series_id"]: s for s in data.get("series", [])}
     return data
@@ -219,7 +219,7 @@ def known_gaps() -> list[dict]:
     """Every registered series that is NOT shipped, with the manifest's own
     reason (11 measured blockers + 4 publish:false triage).
 
-    The reason text is carried VERBATIM except that Arcanum-internal tree
+    The reason text is carried VERBATIM except that workspace-internal tree
     prefixes (e.g. an AnuData path naming where a registry file lives) are
     stripped to the file basename — a workspace-relative tree reference in
     served content is a P10/P11 leak. Nothing else is altered.
@@ -238,7 +238,7 @@ _INTERNAL_TECH = re.compile(r"[\w\-.,/\\]*Technical[\w\-.,/\\]*[/\\]")
 
 
 def sanitize_reason(text: str) -> str:
-    """Strip Arcanum-internal tree prefixes, keeping the file basename."""
+    """Strip workspace-internal tree prefixes, keeping the file basename."""
     text = _INTERNAL_TREE.sub("", text or "")
     return _INTERNAL_TECH.sub("", text)
 

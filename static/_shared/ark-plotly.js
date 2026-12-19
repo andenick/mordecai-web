@@ -28,12 +28,12 @@
   }
   /* ── Colorway: accent-led, and DEDUPED against the accent (v1.3, 2026-08-16) ──
      The categorical colorway is `[accent, …fixed tail]`. Six of the estate's site
-     accents ARE literal members of that tail (volcker #b8860b, shaikh #0d9488,
-     methodex #7c4dff, lewis #dc2626, gerhard #15803d, hmda #0891b2), so slot 0 and
-     one tail slot rendered at the SAME hex — measured ΔE00 0.00 on volcker's
+     accents ARE literal members of that tail (several sibling-site accents,
+     among them), so slot 0 and
+     one tail slot rendered at the SAME hex — measured ΔE00 0.00 on a sibling site's
      4-series charts, i.e. two legend entries the reader cannot tell apart
      (LENS_visual 2026-08-16, P1). Two more accents sit inside the ΔE00-10 gate of a
-     tail entry without being identical (freenic 4.14, leontief 7.77).
+     tail entry without being identical (measured values 4.14 and 7.77).
 
      Rule: SUBSTITUTE, never remove. A colliding tail entry is replaced in place from
      a reserve list, so every series keeps its index — a site whose accent clears the
@@ -283,7 +283,7 @@
   // title, which Plotly places last — hangs below the card border. That was the
   // "x-axis title clipped by 9px" defect: 8+8 padding + 1+1 border = 18px of canvas with
   // nowhere to go, 9px of it past the border. It is invisible on charts with no x-axis
-  // title (why gerhard looked fine) and on charts whose caller set a large enough
+  // title (why one sibling site looked fine) and on charts whose caller set a large enough
   // margin.b, which is why it read as a per-site quirk rather than one kit bug.
   // Pin the height to the measured content box so the canvas fits by construction, at
   // every width, regardless of what margins a caller passes.
@@ -304,7 +304,7 @@
   // x-axis TITLE. `legend.y` is a fraction of the PLOT height, so the fixed -0.18 that
   // clears the title on a wide chart stops clearing it once the plot is short and the
   // horizontal legend wraps to 2-3 rows: measured 10px of glyph-on-glyph overlap at
-  // 390px on volcker /aggregate and the landing ribbon (LENS_visual 2026-08-16, P2), and
+  // 390px on a sibling site's /aggregate and the landing ribbon (LENS_visual 2026-08-16, P2), and
   // a 3px hairline at 1024px (P3). Fixed by MEASURING the rendered x-title and legend
   // boxes and pushing the legend down by exactly the shortfall, keeping it below.
   // Single pass per rendered width (`_arkLegW`), and margin.b grows by the same amount so

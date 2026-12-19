@@ -12,7 +12,7 @@ values. A series that is not chartable returns an explicit, labelled "no chart"
 payload — never an empty chart that looks like a flat line.
 
 The data root is resolved in ``app/package.py`` and NOWHERE ELSE (see that
-module's header: erwin defect ERW-2 shipped a site that returned 200 on every
+module's header: an earlier sibling-site defect shipped a site that returned 200 on every
 route while serving nothing, because two modules disagreed about the path).
 
 MORDECAI-SPECIFIC MECHANICS (vs the rachel scaffold this was adapted from)

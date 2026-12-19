@@ -1,7 +1,7 @@
-"""carson-telemetry — shared, privacy-first usage telemetry for Carson-hosted services.
+"""carson-telemetry — shared, privacy-first usage telemetry for self-hosted services.
 
 Implements the Telemetry Standard v1.0 (Layer 3 event contract). Every
-Carson-hosted API/MCP/website imports this to emit one ``usage_events`` row per
+self-hosted API/MCP/website imports this to emit one ``usage_events`` row per
 invocation into a single SQLite DB.
 
 Per the §4 integration recipe, a site author writes:

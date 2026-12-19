@@ -5,7 +5,7 @@
 Mordecai Ezekiel, USDA economist, cobweb-theorem pioneer)
 **Status**: spec-first, pre-build (SITE_BUILD_ORCHESTRATION: "no spec, no build")
 **Accent**: `#78350f` (soil brown; verified unused across the 16 ecosystem entries — distinct
-from volcker `#b8860b` gold and erwin `#4b5320` olive)
+from the accents already used by sibling sites)
 
 ## Mission
 Mordecai measures US and world agriculture as an economic system — crop yields, commodity price
@@ -50,7 +50,7 @@ count), grouped by registry category:
 - Downstream food-industry data (restaurant, grocery, CPG) — that is Foodberg (foodberg.org);
   the farm-gate→retail markup analysis (Mordecai A31) is pending and is NOT served until built.
 - Market advice, price forecasts, and our own modeling. The site presents observed series only.
-- Server-side refresh (static publish package, myrdal pattern).
+- Server-side refresh (static publish package, sibling-site pattern).
 - Subsidy recipient-level PII analysis beyond the published EWG aggregates.
 
 ## Data sources + KB pointers
@@ -100,6 +100,6 @@ in the package PROVENANCE.csv and data dictionary.
       missing data mount; verification anywhere uses counts, never bare HTTP 200.
 - [ ] Site footer carries the canonical disclaimer (kit); no browser-permission requests;
       `Permissions-Policy` deny header shipped.
-- [ ] No workspace paths or Arcanum-internal references appear anywhere in served content
+- [ ] No workspace paths or workspace-internal references appear anywhere in served content
       (P10/P11).
 - [ ] D1–D13 build gate PASS with 0 FAIL before deploy (D13 via check_cdf.py).

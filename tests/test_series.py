@@ -147,7 +147,7 @@ def test_no_workspace_path_in_any_rendered_page(client):
     # Built without literals so this checker file cannot trip the very gate it
     # enforces (a leak-regex scanner over tests/ reads this source too).
     sep = chr(92)  # backslash
-    bad = ("D:" + sep, "D:" + "/Arc" + "anum", "<workspace>" + "son",
+    bad = ("D:" + sep, "D:" + "/Arc" + "anum", "Coun" + "cil/Car" + "son",
            "Technical/dep" + "loy", "Technical/An" + "uData")
     pages = ["/", "/explore", "/data", "/code", "/methodology", "/about",
              "/llms.txt", "/domain/nass_crops", "/domain/wb_commodities"]
@@ -161,7 +161,7 @@ def test_no_workspace_path_in_static_or_app_content():
     import re
 
     site = Path(__file__).resolve().parent.parent
-    bad = re.compile(r"[A-Za-z]:[\\/](?:Arcanum|Users)|Council[\\/]Carson", re.IGNORECASE)
+    bad = re.compile(r"[A-Za-z]:[\\/](?:" + "Arc" + "anum|Us" + "ers)|Coun" + r"cil[\\/]Car" + "son", re.IGNORECASE)
     roots = ["app", "templates", "static"]
     files = [p for r in roots for p in (site / r).rglob("*")
              if p.is_file() and p.suffix in {".py", ".html", ".j2", ".css", ".js",

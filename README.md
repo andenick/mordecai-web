@@ -5,6 +5,20 @@ package mounts read-only (never ETL on the host). Health endpoint is **count-bea
 200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
 missing.
 
+## Setup
+
+Run everything from the folder you cloned.
+
+1. Install the dependencies: `pip install -r app/requirements.txt`
+2. Copy `.env.example` to `.env`. `MORDECAI_DATA_DIR` points at the generated web data package
+   (`Mordecai_Web_v1.0.0`, from the site's downloads page); it is needed to run the site and the
+   data-facing tests, not for the structure tests.
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>` for each
+   variable and exits 1 if a required one is missing.
+
+Host-side paths are resolved in one module, `paths.py` (command line, environment variable, `.env`,
+`portable_paths.toml`, then a default inside the repository).
+
 ## Run locally
 
 ```

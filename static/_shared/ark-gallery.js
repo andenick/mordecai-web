@@ -13,7 +13,7 @@
 
    This component does NOT decide what is featured. It only renders an APPROVED
    manifest. Proposing candidates + the human-approval gate live in the
-   `gallery-construction` skill (Carson Web Framework). Nothing here auto-publishes.
+   `gallery-construction` skill (web framework). Nothing here auto-publishes.
 
    Dependency-free except the site's own chart hydration. Two ways to mount:
 

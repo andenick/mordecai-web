@@ -24,7 +24,7 @@ build step from the SVG. Two equivalent toolchains:
 
 ### Option A — `rsvg-convert` + ImageMagick (recommended)
 ```bash
-cd deploy/_shared/arcanum-site-kit/v1/favicon
+cd <site-kit>/favicon
 
 # apple-touch-icon (180×180, opaque background recommended for iOS)
 rsvg-convert -w 180 -h 180 -b "#0e1116" favicon.svg -o apple-touch-icon.png

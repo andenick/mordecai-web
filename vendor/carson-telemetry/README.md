@@ -1,6 +1,6 @@
 # carson-telemetry
 
-Shared, privacy-first **usage telemetry** for every Carson-hosted API / MCP / website.
+Shared, privacy-first **usage telemetry** for every self-hosted API / MCP / website.
 Reference implementation of the **Telemetry Standard v1.0**
 (the telemetry standard). This is the Layer-3 contract:
 every hosted endpoint emits exactly one `usage_events` row per invocation into a

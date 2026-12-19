@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """render_static.py — render the Mordecai site to a static tree for the D13 gate.
 
-Ported from deploy/myrdal/tools/render_static.py (same purpose): check_cdf.py
+Ported from a sibling site's tools/render_static.py (same purpose): check_cdf.py
 --mode tree reads RENDERED pages, not Jinja source. Walks the real ASGI app
 in-process (no container, no network), writes index.html plus one directory per
 route, /llms.txt as a file, static assets, and the data bundle's

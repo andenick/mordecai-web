@@ -2,7 +2,7 @@
 
 The healthz contract here is EXACT: the body is compared for string equality
 against the counts block of the package's own WEB_MANIFEST.json. A 200 that
-only proves the process is up is the estate's named failure mode (erwin ERW-2);
+only proves the process is up is the estate's named failure mode (a sibling-site ERW-2);
 these tests fail on it.
 """
 from __future__ import annotations

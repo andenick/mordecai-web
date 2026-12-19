@@ -12,11 +12,8 @@
 # nothing. Never write `http://caddy:80` here.
 #
 # PORT 8102 was chosen because nothing else in `deploy/*/docker-compose.yml`
-# uses it (8000 erwin/pubfin/nycvisualizer-api/methodex-mcp · 8080 volcker/
-# lewis/leontief/methodex/starcruiser/stvg/freenic · 8090 leonid/ussr · 8100
-# myrdal · 8101 rachel · 8501 hmda · 80 heterodata/shaikh/westchester · 8092
-# telemetry-dash · 19999 netdata). No host ports are published, so the port only
-# has to be unambiguous in the ingress map — and it is.
+# uses it (the other sites' ports are in the estate ingress map). No host ports are
+# published, so the port only has to be unambiguous in the ingress map — and it is.
 #
 # DATA PATH: set MORDECAI_DATA_DIR in a local `.env` so ONE compose file works
 # in both places (the deploy host sets it to <deploy-dir>/data/
@@ -24,7 +21,7 @@
 # fork this file per-host — that is the three-copy hazard. There is deliberately
 # NO hardcoded default: a workspace absolute path in a shipped file is a P10/P11
 # FAIL-severity leak, and `:?` makes an unset value fail the `up` LOUDLY instead
-# of silently mounting nothing (which is how erwin defect ERW-2 served an empty
+# of silently mounting nothing (which is how a sibling-site defect served an empty
 # catalog on HTTP 200).
 #
 # TELEMETRY: Telemetry Standard §4 (Layer-3). See app/telemetry.py.
@@ -48,7 +45,7 @@ services:
       # the bind source below (two scopes, one variable, no default anywhere).
       - MORDECAI_DATA_DIR=/data/Mordecai_Web_v1.0.0
       # Telemetry Standard §4 — shared first-party usage DB (Layer-3).
-      # Same two vars as erwin/leonid/starcruiser/volcker/ussr/myrdal/rachel — do not rename.
+      # Same two vars as the sibling sites — do not rename.
       - CARSON_TELEMETRY_DB=/var/lib/carson/telemetry.db
       - CARSON_TELEMETRY_SALT_DIR=/var/lib/carson
     volumes:
@@ -69,7 +66,7 @@ services:
     healthcheck:
       # /healthz reports the MOUNT STATE and the series count, and 503s when the
       # package is missing — a 200 that only proves the process is up is what
-      # let erwin look healthy while serving nothing.
+      # let a sibling site look healthy while serving nothing.
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8102/healthz')"]
       interval: 30s
       timeout: 5s
@@ -83,5 +80,5 @@ volumes:
   # Owned by THIS stack (not external). Must exist before the telemetry-dash
   # stack starts, because that stack declares `mordecai_mordecai_telemetry` as
   # external — deploy mordecai first, then telemetry-dash. Same ordering
-  # constraint as erwin/volcker/ussr/freenic/lewis/leonid/myrdal/rachel.
+  # constraint as the sibling sites.
   mordecai_telemetry:

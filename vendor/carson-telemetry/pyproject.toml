@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "carson-telemetry"
 version = "1.0.0"
-description = "Shared, privacy-first usage telemetry for every Carson-hosted API/MCP/website (Telemetry Standard v1.0)."
+description = "Shared, privacy-first usage telemetry for every self-hosted API/MCP/website (Telemetry Standard v1.0)."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary — Arcanum/Carson internal" }
-authors = [{ name = "Nick Anderson", email = "andenick@users.noreply.github.com" }]
+license = { text = "Proprietary" }
+authors = [{ name = "Nick Anderson" }]
 keywords = ["telemetry", "usage", "mcp", "fastapi", "privacy", "sqlite"]
 classifiers = [
   "Programming Language :: Python :: 3.11",

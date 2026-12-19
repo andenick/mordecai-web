@@ -9,7 +9,7 @@
          wraps whose table is NOT an .ark-table and therefore never reflows to
          label-stacked cards. Such a table keeps its columns, exceeds the wrap,
          and its right-hand columns become CUT AND UNREACHABLE — measured on
-         shaikh /download at 390px: five catalogue tables 472-604px wide inside
+         a sibling site's /download at 390px: five catalogue tables 472-604px wide inside
          a 332px wrap, computed overflow-x `hidden`, page `scrollX === 0`. Now
          scoped with `:has()` to wraps that actually contain a reflowing
          .ark-table, which is what the rule was written for. Render-neutral
@@ -24,7 +24,7 @@
          table 597px and fitting before enhancement, 867px and scrolling after).
          ark-table.js is now v1.1 and marks what it enhances `.ark-table-prose`;
          the reset is scoped to that class, so §8's grids keep nowrap columns.
-     ⚠ Vendored into the shaikh site only (2026-08-15, staged not deployed).
+     ⚠ Vendored into one sibling site only (2026-08-15, staged not deployed).
      The other ~25 vendored copies still hold v1.4/v1.5.
    v1.5 (2026-08-14): TWO changes, both additive, both render-neutral for
      every existing site (verified by construction — the new tokens carry the
@@ -41,12 +41,12 @@
          `text-align:left` re-declaration had silently killed §8's numeric
          alignment estate-wide; restoring §8 wholesale would right-align text
          columns as well, so the convention is made explicit instead.
-     ⚠ Vendored into the shaikh site only (2026-08-14, staged not deployed).
+     ⚠ Vendored into one sibling site only (2026-08-14, staged not deployed).
      The other ~25 vendored copies still hold v1.4; because both changes are
      render-neutral there, propagation is a hygiene task, not a fix.
    v1.4 (2026-07-31): kit-debt pass. THREE changes, no token changes.
      (a) .ark-fineprint / .ark-explore-controls adopted upstream, byte-identical
-         to the marked block erwin and myrdal each carried site-locally. Both
+         to the marked block two sibling sites each carried site-locally. Both
          site-local copies become deletable once this propagates.
      (b) .ark-lede / .ark-note rescoped from descendant-only to standalone, so
          the same class used outside .ark-hero / .ark-section-head stops
@@ -56,19 +56,19 @@
      ✅ PROPAGATED 2026-08-04 to all 26 vendored copies (deploy/ + sites_source/ +
      PublicRepos/), after the the visual-review tooling regression pass that gated it.
      VERDICT: PASS — 0 regressions in 51 tested page×width combinations across
-     erwin, myrdal, heterodata, gordon and lewis at 1440/834/390 in BOTH themes.
+     five sites at 1440/834/390 in BOTH themes.
      The candidate CSS was applied by intercepting the arcanum.css request so it
      kept its cascade position (site-local theme.css/site.css still load after and
      still win) — appending it instead would have produced false regressions.
      Findings, screenshots and the negative-control run:
      reviews/kit_v14_regression_20260804/.
      What the pass actually established, per change:
-       (a) no-op where it lands — erwin's and myrdal's site-local blocks are
+       (a) no-op where it lands — the two sibling sites' site-local blocks are
            byte-identical and load AFTER the kit, so they still win. Their local
            copies are now deletable (gordon keeps its own .ark-fineprint, which
            differs deliberately and still overrides).
        (b) the ONLY rendering change is the standalone case, which was previously
-           unstyled: 10 pages on erwin/myrdal. Scoped usage (heterodata,
+           unstyled: 10 pages on two sibling sites. Scoped usage (heterodata,
            nickanderson) measured ZERO change, as constructed. No site-local bare
            .ark-lede/.ark-note rule exists anywhere that could newly win on
            source order — that was the real regression vector and it is empty.
@@ -282,7 +282,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
 /* v1.4 — .ark-lede and .ark-note are STANDALONE utilities.
    Until v1.4 each existed only as a descendant selector (`.ark-hero .ark-lede`,
    `.ark-section-head .ark-note`), so the same class used anywhere else on a page
-   rendered completely unstyled. erwin, myrdal, heterodata and nickanderson all
+   rendered completely unstyled. several sites all
    use them outside those two containers. The declarations below are the SAME
    values that were inside the scoped rules, lifted out; the container rules that
    follow keep only what is genuinely container-specific (margin reset), so a
@@ -295,7 +295,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
 .ark-section-head .ark-note { margin: 0; }
 
 /* v1.4 — .ark-fineprint / .ark-explore-controls, adopted upstream.
-   Byte-adopted from the marked block that erwin and myrdal each carried in their
+   Byte-adopted from the marked block that two sibling sites each carried in their
    site-local theme.css (both copies byte-identical, both marked "delete when the
    kit gains them"). Every value derives from an --ark-* token, so both themes
    follow the toggle automatically (D10: no hardcoded light-mode colours). */
@@ -654,7 +654,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
   color: var(--ark-fg-dim); background: var(--ark-tag);
   border: 1px solid var(--ark-line);
 }
-/* 2026-08-16 (volcker browser re-pilot, D10 class): the semantic color moved from
+/* 2026-08-16 (sibling-site browser re-pilot, D10 class): the semantic color moved from
    the TEXT to the dot. At --ark-text-xs the ok/accent inks measured 2.89:1 and
    3.00:1 in light theme — under WCAG AA. The dot keeps the semantic color (a
    non-text indicator has no 4.5:1 requirement at this size); the label stays on
@@ -801,7 +801,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
 /* When a per-site nav exists it has margin-left:auto; keep the toggle to its right.
    v1.7 (2026-08-16): `margin-left:auto`, NOT a fixed .5rem. `.ark-header-inner` wraps,
    and on a site with a long nav row 1 fills exactly to the container edge (measured on
-   volcker at 1440px: nav right edge 1240 == container right 1240), so the toggle is
+   a sibling site at 1440px: nav right edge 1240 == container right 1240), so the toggle is
    pushed to row 2 — where a fixed left margin left it at the FAR LEFT of the header
    (measured left 208 / right-offset 1200 at 1440px, left 28 at 390px; LENS_visual P2).
    An auto left margin absorbs the free space on whichever row the toggle lands on, so
@@ -845,7 +845,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
 .ark-chart-row, .ark-charts { display: block; }
 /* v1.7 (2026-08-16): the narrow-width head KEEPS Download CSV top-RIGHT.
    The previous rule stacked the head into a column and zeroed the controls' auto
-   margin, which put the button flush LEFT at mobile — measured on volcker /aggregate
+   margin, which put the button flush LEFT at mobile — measured on a sibling site's /aggregate
    at 390px: csv box x24/right132 inside a block whose right edge is 366, i.e. 234px
    off the right edge (LENS_visual P2). That contradicts the Universal Graph Contract
    ("Download CSV top-right of every chart") exactly where the affordance is hardest
@@ -918,7 +918,7 @@ code, kbd, samp, pre { font-family: var(--ark-mono); }
      where the reflow above actually applies. Scoped with :has() (v1.6,
      2026-08-15): an unscoped rule also hid the overflow of wraps holding a
      NON-.ark-table table, which keeps its columns and is then cut with no way
-     to pan to the rest (shaikh /download, five catalogue tables at 390px).
+     to pan to the rest (a sibling site's /download, five catalogue tables at 390px).
      Browsers without :has() drop this rule and keep overflow-x:auto — the safe
      direction. */
   .ark-table-wrap:has(.ark-table) { overflow-x: hidden !important; }

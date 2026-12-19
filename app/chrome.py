@@ -6,7 +6,7 @@ TemplateResponse, so the vendored header / action-footer partials and the
 server-rendered Research Triad render with no per-route wiring.
 
 The ecosystem manifest resolves from the SIBLING static tree
-(``static/_shared/ecosystem.json``) — the erwin defect where this path pointed
+(``static/_shared/ecosystem.json``) — a sibling-site defect where this path pointed
 under ``app/static/`` (which does not exist) left every page rendering an EMPTY
 ecosystem. The path is asserted by ``tests/test_structure.py`` so it cannot
 regress silently.

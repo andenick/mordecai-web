@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """build_web_package.py — build the Mordecai Anu web publish package (agriculture).
 
-Adapted from deploy/myrdal/tools/build_web_package.py (forked 2026-08-24 for the
+Adapted from a sibling site's tools/build_web_package.py (forked 2026-08-24 for the
 Mordecai trio build, MS2 of TRIO_SITES_RACHEL_MORDECAI_PLAN_2026-08-24).
 
 WHAT THIS DOES
 --------------
 Up-converts the Mordecai data estate (the Anu build tree
 plus the AnuData processed panels and raw API caches the registry points at) into the
-estate's web publish package shape (Myrdal_Web_v1.0.0 reference):
+estate's web publish package shape (sibling-site reference):
 
   chopped/<SID>/<SID>.csv          one CSV per shipped series
   chopped_parquet/<SID>/<SID>.parquet
@@ -1079,7 +1079,7 @@ def build(project_root: Path, out: Path, force: bool) -> int:
         w.writerow(["path", "bytes", "role"])
         for p, name in code_members:
             w.writerow([name, p.stat().st_size,
-                        "web publish package builder (adapted from deploy/myrdal/tools)"
+                        "web publish package builder (adapted from a sibling site)"
                         if name == "build_web_package.py" else ""])
     code_lic = code_dir / "LICENSE-CODE.txt"
     code_lic.write_text(MIT_NOTE, encoding="utf-8")
@@ -1247,7 +1247,7 @@ def build(project_root: Path, out: Path, force: bool) -> int:
                       if e["path"] in on_disk and on_disk[e["path"]] != e["bytes"])
 
     # leak scan: no absolute workspace paths in shipped text files
-    leak_re = re.compile(r"[A-Za-z]:[/\\]Arcanum|/d/Arcanum|D:\\\\Arcanum")
+    leak_re = re.compile(r"[A-Za-z]:[/\\]" + "Arc" + "anum|/d/" + "Arc" + "anum|D:\\\\" + "Arc" + "anum")
     leaks = []
     for rel in on_disk:
         if rel.endswith((".csv", ".json", ".md", ".txt", ".cff")):

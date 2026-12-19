@@ -27,7 +27,7 @@
    Notes for Jinja sites:
    - ALWAYS wrap the code in {% raw %}…{% endraw %} and pass through
      {% filter forceescape %}…{% endfilter %} so braces / < / & are literal and
-     never parsed as Jinja or HTML (matches the existing gerhard code.html).
+     never parsed as Jinja or HTML (matches an existing sibling-site code.html).
    - data-filename (optional) sets the download stem; it gets .R / .py appended.
      Falls back to .ark-code-path text, then "snippet".
    - data-default="python" (optional) picks which language shows first; otherwise

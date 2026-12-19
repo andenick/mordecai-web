@@ -8,7 +8,7 @@
 | **D1 Data authenticity** HARD | **PASS** | Spot-check across domains: D001 (nass_crops) 160 rows == manifest, source `panel_yields_us.csv` present; D800 (wb_commodities) 798 rows == manifest, source `panel_commodity_prices.csv` present (the L09-corrected Pink Sheet panel — per-year value-multiset validated against the registered panel at build). Package-level: 65 parquets re-measured = 434,140 = manifest = per-series sum; registry coverage asserted both ways (65 shipped + 15 known_gaps = 80 registered); no silent drops; proxy absence explicitly recorded. Method: pandas reads of chopped CSV vs `the Anu build treedata/processed/`. |
 | D2 Completeness | PASS | 15 routes rendered 200 via `tools/render_static.py` (TestClient walk incl. 9 domain pages + unknown-category 404s tested); 99 pytest green. |
 | D3 Offline | PASS | Only external `href`s are ecosystem anchors; all assets vendored under `static/_shared/`. |
-| D4 Identity | PASS | Kit header/footer partials with Arcanum Research mark; nav vocabulary from scaffold. |
+| D4 Identity | PASS | Kit header/footer partials with the ecosystem mark; nav vocabulary from scaffold. |
 | D5 UX | PASS | Landing what+why + entry cards; north-star commodity price-cycle explorer featured on `/explore` (5 crops, dual-axis for cotton's verbatim usd_per_kg); empty/error states tested. |
 | D6 Ops | PASS | `/healthz` exact on live boot: `ok package=mounted series=65 csv=65 parquet=65 xlsx=65 chartable=65`, 503 degraded on missing mount; telemetry `mordecai`/`mordecai-synthetic`; no host ports; `restart: unless-stopped` (compose:43). |
 | D7 Docs | **PASS (conditional)** | SITE_SPEC.md + README in tree. `domains_registry.json` entry + `site_docs/mordecai.md` land at TRIO1/TRIO2 post-route. |

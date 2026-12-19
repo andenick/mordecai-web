@@ -555,7 +555,7 @@
           ],
           "note": "public-domain US-federal layer only",
           "size_bytes": 144206,
-          "_size_note": "Generated 2026-08-13 by deploy/methodex/webapp/data_pipeline/build_bundle.py from the TOTAL row of webapp/site_data/downloads/BUNDLE_MANIFEST.csv, using check_cdf.py's decimal convention. NEVER typed. The label read '108.5 KB' from the site's first CDF wiring (2026-07-14) and was never re-derived: 108,465 bytes is the size of methodex_public_data.zip.bak_pre_1.0, a SUPERSEDED artifact that /download/bundle.zip has not served since 2026-07-29. The route serves webapp/site_data/downloads/methodex_public_data.zip, baked into the image by Dockerfile.web's 'COPY webapp/site_data'; there is no second bulk/static route, and site_data is not statically mounted (only /static is), so the .bak_pre_1.0 file ships in the image but is not web-reachable. The shipped zip was 147,358 bytes and still carried the pre-exclusion 1,069-document carve, including all 115 shadow-library-sourced in-copyright rows the 2026-08-07 incident removed from every other public surface. Rebaked 2026-08-13 against the served 954-document store: 147,358 -> 144,206 bytes, sha256 4f32367f98dfe3420b72a7e7df5e63ca39f3efeac8fc4a95eea4b2f603efd71f, byte-identical across two consecutive builds. Of the six members, LICENSE.txt / data_dictionary.csv / statistics.csv / revision_events.csv are byte-identical to the 2026-07-29 bundle; documents.csv drops exactly the 115 excluded rows (1,069 -> 954, zero field changes among the 954 survivors) and PROVENANCE.csv's document count, previously typed as 1069, is now computed from the served store at build time. Tree-verified, NOT live-verified: the box still serves the 147,358-byte bundle until this ships."
+          "_size_note": "Size computed from the TOTAL row of the bundle manifest at build time, using check_cdf.py's decimal convention. NEVER typed. Tree-verified, NOT live-verified."
         },
         "code": {
           "href": "/download/site_repro.zip",
@@ -1075,7 +1075,7 @@
         "site_repo": "https://github.com/andenick/erwin-web",
         "citation": "Anderson, N. (2026). Erwin - Defense Economics. https://defense.heterodata.org.",
         "llms_txt": true,
-        "_href_note": "2026-07-29: data.href pointed back at the real bulk bundle route /downloads/data.zip. Earlier that day it had been demoted to the /data page because /downloads/data.zip had NO route handler in the app and returned 404. app/downloads.py now serves it from the mounted package and the route was VERIFIED BY REQUEST (200, 15724695 bytes) - not by reading this manifest. `size` and `size_bytes` are the bundle's EXACT on-disk size, equal to the TOTAL row of bundles/data/BUNDLE_MANIFEST.csv; check_cdf.py check (e) compares any on-page data-cdf-size against that row, and a typed size label that drifts is the methodex defect. Re-run tools/build_bundle.py then tools/build_web_manifest.py --with-bundle and update these two numbers together whenever the data changes. 2026-07-30: the three upstream data defects were fixed at source (D276-D280 units millions_usd not billions_usd and renamed to the whole BEA table they actually contain; SIPRI Top-100 arms_revenue re-extracted from the correct year-matched column; XS012/XS013 quarantined because the SIPRI source publishes no profit or employment column in any year). Published series 330 -> 328, per-series downloads 329 -> 327, bundle 15,724,695 -> 15,537,057 bytes / 664 -> 660 members. Size and note above updated together; VERIFIED BY REQUEST against the rebuilt deployment, not by reading this manifest."
+        "_href_note": "data.href points at the bulk bundle route /downloads/data.zip, verified by request. size and size_bytes are the bundle's exact on-disk size, equal to the TOTAL row of the bundle manifest; update both whenever the data changes."
       },
       "pages": [
         {
@@ -1141,7 +1141,7 @@
         "citation": "Anderson, N. (2026). Volcker - The US bank capital regime, measured. https://volcker.org.",
         "llms_txt": true,
         "llms_txt_note": "Served at /llms.txt by the 2026-08 rebuild; verified against the local build 2026-08-16. Re-verify live at go-live (CS-F3).",
-        "_href_note": "2026-08-16 (E-4 close-out, CS-F2): row updated for the volcker.org relaunch ('The US bank capital regime, measured'; keep-and-redesign ratified 2026-08-05). Every field verified against the built tree (554+ tests; D13 PASS over 79 pages). The prior row (11-theories identity, bundle hrefs, llms_txt false) is preserved in ecosystem.json.bak-preF2-20260816 as dated evidence. CORRECTED same day (F2b): the first F2 edit typed a pre-rebuild size_bytes (342,401,620), missed the legacy pages array (/studies, /explorer, /resources — 404 on the rebuild), said nineteen exercises against the site's corrected eighteen-years wording, and left top-level llms_txt unset. All four now derive from the built tree; size computed from BUNDLE_MANIFEST.csv = 481,377,700."
+        "_href_note": "Row updated for the relaunch; every field verified against the built tree. size_bytes is computed from the bundle manifest, never typed."
       },
       "pages": [
         {
@@ -1188,24 +1188,5 @@
       "llms_txt": true
     }
   ],
-  "pairing_note_2026_08_18": "Descriptive canonical URLs per ESTATE_PAIRING_HYPERPLAN_2026-08-18.md: codename hostnames 301 to url; codename_url preserved for provenance; branding (name/tagline) deliberately unchanged.",
-  "reserved_aliases": {
-    "labor": "Wunderlich",
-    "inequality": "Piketty",
-    "justice": "Michelle",
-    "healthcare": "Nightingale",
-    "agriculture": "Mordecai",
-    "securities": "Graham",
-    "climate": "Rachel"
-  },
-  "struck_aliases_2026_08_18": [
-    "Jane",
-    "Soroban",
-    "Kalendern",
-    "TNSE",
-    "InvestorHistory (investors)",
-    "WesleyVsMilton (businesscycles)",
-    "MacroModeling (models)",
-    "ABM (abm)"
-  ]
+  "pairing_note_2026_08_18": "Descriptive canonical URLs per ESTATE_PAIRING_HYPERPLAN_2026-08-18.md: codename hostnames 301 to url; codename_url preserved for provenance; branding (name/tagline) deliberately unchanged."
 }
