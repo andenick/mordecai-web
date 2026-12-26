@@ -11,7 +11,10 @@ import importlib
 
 import pytest
 
-from tests.conftest import MANIFEST
+from tests.conftest import MANIFEST, PACKAGE_AVAILABLE
+
+if not PACKAGE_AVAILABLE:
+    pytest.skip("Standalone checkout without data package", allow_module_level=True)
 
 
 def _shipped_categories(manifest: dict) -> list[str]:

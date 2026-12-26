@@ -1,0 +1,150 @@
+{
+  "repository": "mordecai-web",
+  "branch": "kaizen/2026-12-26",
+  "base": "bb708f7032987fb45672c6e2988f65d4966a7135",
+  "reference": "main",
+  "mode": "branch",
+  "entry": {
+    "status": "PASS",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/ -q -rs -p no:cacheprovider",
+    "result": "36 passed, 3 skipped in 0.99s (code only in isolated sibling deploy layout. No data package. Route and series modules, plus the bundle-size check, skipped. Both invalid and incomplete mounts rejected.)",
+    "comparison": "No failing original product test established for this check."
+  },
+  "anchors": [
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    "GATE_RECORD.md",
+    "SITE_SPEC.md",
+    "anu/README.md",
+    "app/__init__.py"
+  ],
+  "product_paths": [
+    "anu/scripts/P04_commodity_prices.py",
+    "tests/conftest.py",
+    "tests/test_routes.py",
+    "tests/test_series.py",
+    "tests/test_structure.py"
+  ],
+  "checkout": {
+    "status": "PASS",
+    "before": {
+      "inspected": 97,
+      "metrics": {
+        "badJson": 0,
+        "caseAliases": 0,
+        "conflictEntries": 0,
+        "duplicateJsonKeys": 0,
+        "lfsPointers": 0,
+        "missingAnchors": 0,
+        "missingInputs": 0,
+        "missingLocalLinks": 0,
+        "nonPortablePaths": 0,
+        "syntaxErrors": 0
+      },
+      "tracked": 131
+    },
+    "after": {
+      "inspected": 97,
+      "metrics": {
+        "badJson": 0,
+        "caseAliases": 0,
+        "conflictEntries": 0,
+        "duplicateJsonKeys": 0,
+        "lfsPointers": 0,
+        "missingAnchors": 0,
+        "missingInputs": 0,
+        "missingLocalLinks": 0,
+        "nonPortablePaths": 0,
+        "syntaxErrors": 0
+      },
+      "tracked": 131
+    }
+  },
+  "next": "Start with an empty temporary cache, populate it, and compare all date and unit keys.",
+  "gate": "23,243 pinned observations agree and the warm and cold response schemas match",
+  "decision": "ADR-001",
+  "work": [
+    {
+      "id": "CIR-001",
+      "domain": "Reproduction",
+      "defect": "Cold-cache handling can lose units or silently combine geographic aggregates.",
+      "spec": "Record the original behavior with the smallest discriminating input.",
+      "rail": "RAIL-11",
+      "wave": "W2",
+      "gate": "1 expected failure and 1 unaffected control, or document the unavailable prerequisite."
+    },
+    {
+      "id": "CIR-002",
+      "domain": "Contract",
+      "defect": "A green checkout cannot establish domain correctness.",
+      "spec": "Start with an empty temporary cache, populate it, and compare all date and unit keys.",
+      "rail": "RAIL-11",
+      "wave": "W2",
+      "gate": "23,243 pinned observations agree and the warm and cold response schemas match"
+    },
+    {
+      "id": "CIR-003",
+      "domain": "Negative control",
+      "defect": "A test can ignore the wrong output.",
+      "spec": "Mutate the specific value or condition under test. Check its reason for rejection.",
+      "rail": "RAIL-12",
+      "wave": "W2",
+      "gate": "1 targeted rejection, 0 changed protected files."
+    },
+    {
+      "id": "CIR-004",
+      "domain": "Preservation",
+      "defect": "Source or state drift could mask a regression.",
+      "spec": "Keep geography and units stable. Do not present an empty cache as a current quote.",
+      "rail": "RAIL-13",
+      "wave": "W2",
+      "gate": "0 unauthorized changes against pinned inputs."
+    },
+    {
+      "id": "CIR-005",
+      "domain": "Repeatability",
+      "defect": "A cached run may hide a missing dependency.",
+      "spec": "Repeat the entry check in two fresh roots and compare output identity and counts.",
+      "rail": "RAIL-14",
+      "wave": "W3",
+      "gate": "2 equal semantic results, 0 unexplained differences."
+    },
+    {
+      "id": "CIR-006",
+      "domain": "Performance",
+      "defect": "Runtime and working set need a reference.",
+      "spec": "Record cold cost, then five identical warm runs on one host. Log elapsed time, peak RSS, workload and versions.",
+      "rail": "RAIL-15",
+      "wave": "W3",
+      "gate": "5 samples per candidate. Triage median time or memory growth over 10% before accepting."
+    },
+    {
+      "id": "CIR-007",
+      "domain": "Independent review",
+      "defect": "Shared implementation can reproduce the same error twice.",
+      "spec": "Have a second reviewer derive the expected result from source or a scalar oracle.",
+      "rail": "RAIL-16",
+      "wave": "W3",
+      "gate": "2 independent results, 0 unresolved disagreements."
+    },
+    {
+      "id": "CIR-008",
+      "domain": "Recovery",
+      "defect": "A failed rebuild could replace the last accepted result.",
+      "spec": "Interrupt one run on a copy and rerun from the recorded parent.",
+      "rail": "RAIL-17",
+      "wave": "W3",
+      "gate": "1 forced failure, 0 changed accepted outputs, 1 clean recovery."
+    },
+    {
+      "id": "CIR-009",
+      "domain": "Handoff",
+      "defect": "A report can omit a skip, a build or its revision.",
+      "spec": "Record exact SHA, commands, dependency versions, input digests, counts and exceptions.",
+      "rail": "RAIL-18",
+      "wave": "W4",
+      "gate": "100% of claimed checks traceable, 0 unreported skips."
+    }
+  ]
+}

@@ -11,9 +11,8 @@ Resolution order:
      computed from THIS FILE's location — never a typed absolute workspace path
      (a workspace path in a shipped file is a P10/P11 FAIL-severity leak).
 
-If neither exists the package-dependent tests FAIL LOUDLY with a clear message —
-they do not skip. A data site whose data-facing tests silently vanish is the
-sibling-site ERW-2 failure mode wearing a different hat.
+Run structural checks on a standalone checkout. Data tests require a
+package. An explicit or incomplete mount remains a configuration error.
 """
 from __future__ import annotations
 
@@ -37,18 +36,15 @@ PKG_PATH = Path(os.environ.get("MORDECAI_DATA_DIR", str(SITE / "data" / "Mordeca
 MANIFEST = PKG_PATH / "WEB_MANIFEST.json"
 
 
-def _require_package() -> None:
+def _package_available() -> bool:
     import os
     if MANIFEST.is_file():
-        return
+        return True
     standalone = not os.environ.get("MORDECAI_DATA_DIR") and not (SITE / "data").is_dir()
     if standalone:
         # Public code-only clone: no data package by design. Skip VISIBLY
         # (-rs) so a green run never masquerades as a data-verified run.
-        pytest.skip(
-            "data package absent (standalone clone: set MORDECAI_DATA_DIR or mount "
-            "data/Mordecai_Web_v1.0.0 to run the data-facing tests)", allow_module_level=True
-        )
+        return False
     raise pytest.UsageError(
         f"Mordecai web_v1.0.0 package not found at {PKG_PATH} — set MORDECAI_DATA_DIR "
         "or mount data/Mordecai_Web_v1.0.0. In a workspace/deploy context a missing mount "
@@ -56,7 +52,7 @@ def _require_package() -> None:
     )
 
 
-_require_package()
+PACKAGE_AVAILABLE = _package_available()
 
 
 @pytest.fixture(scope="session")

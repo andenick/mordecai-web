@@ -287,7 +287,9 @@ def test_ecosystem_size_label_matches_the_package_bundle_bytes():
     assert mb.endswith(" MB")
     # the label must round-trip to within one label step of the real byte count
     labelled = float(mb.split()[0]) * 1e6
-    from tests.conftest import MANIFEST  # noqa: PLC0415
+    from tests.conftest import MANIFEST, PACKAGE_AVAILABLE  # noqa: PLC0415
+    if not PACKAGE_AVAILABLE:
+        pytest.skip("Bundle size comparison requires the mounted data package")
 
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     real = m["bundles"]["data"]["bytes"]

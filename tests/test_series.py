@@ -10,7 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from tests.conftest import PKG_PATH
+from tests.conftest import PKG_PATH, PACKAGE_AVAILABLE
+
+if not PACKAGE_AVAILABLE:
+    pytest.skip("Standalone checkout without data package", allow_module_level=True)
 
 
 # ------------------------------------------------------------ catalogue ----

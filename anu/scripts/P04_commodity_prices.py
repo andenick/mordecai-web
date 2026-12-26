@@ -31,26 +31,9 @@ def load_wb_prices():
         print("No WB Pink Sheet data found")
         return None
     
-    raw = pd.read_excel(xlsx[-1], sheet_name="Monthly Prices", header=None)
-    names = [str(n).strip() for n in raw.iloc[4].tolist()]
-    data = raw.iloc[6:].copy()
-    data.columns = ["date"] + names[1:]
-    
-    ag_cols = [c for c in data.columns if c != "date" and c not in
-               ["Aluminum","Iron ore, cfr spot","Copper","Lead","Tin","Nickel","Zinc","Gold","Platinum","Silver"]]
-    df = data[["date"] + ag_cols].copy()
-    # "YYYYMmm" parse (year=s[:4], month=s[5:7]) -- see the L09 fix note.
-    _d = df["date"].astype(str).str.strip()
-    _yr = pd.to_numeric(_d.str[:4], errors="coerce")
-    _mo = pd.to_numeric(_d.str[5:7], errors="coerce")
-    df["date"] = pd.to_datetime(
-        dict(year=_yr, month=_mo.fillna(1).astype(int), day=1), errors="coerce"
-    )
-    df = df.dropna(subset=["date"])
-    
-    tidy = df.melt(id_vars="date", var_name="commodity", value_name="price")
-    tidy["price"] = pd.to_numeric(tidy["price"].replace("…", None), errors="coerce")
-    tidy = tidy.dropna(subset=["price"])
+    # Use L09's agricultural selection, dates and units on a cold cache too.
+    from L09_wb_commodity import parse_pink_sheet
+    tidy, _ = parse_pink_sheet(xlsx[-1])
     tidy["source"] = "World Bank Pink Sheet"
     print(f"Parsed WB: {len(tidy):,} rows")
     return tidy
@@ -67,7 +50,7 @@ def load_nass_prices():
     if len(prices) == 0:
         return None
     
-    prices["Value"] = pd.to_numeric(prices["Value"].str.replace(",", ""), errors="coerce")
+    prices["Value"] = pd.to_numeric(prices["Value"].astype("string").str.replace(",", "", regex=False), errors="coerce")
     prices["year"] = pd.to_numeric(prices["year"], errors="coerce")
     
     out = prices[["year", "commodity_desc", "state_name", "agg_level_desc", "Value", "unit_desc"]].copy()
@@ -82,15 +65,20 @@ def load_nass_prices():
 def combine(wb, nass):
     """Combine global and US prices into one panel."""
     frames = []
+    columns = ["date", "series", "value", "source", "frequency", "unit", "state", "geo_level"]
     if wb is not None:
         wb = wb.rename(columns={"date": "date", "commodity": "series", "price": "value"})
         wb["frequency"] = "monthly"
-        frames.append(wb[["date", "series", "value", "source", "frequency"]])
+        wb["state"] = pd.NA
+        wb["geo_level"] = "GLOBAL"
+        frames.append(wb[columns])
     
     if nass is not None:
         nass = nass.rename(columns={"date": "date", "commodity": "series", "price": "value"})
-        frames.append(nass[["date", "series", "value", "source", "frequency"]])
+        frames.append(nass[columns])
     
+    if not frames:
+        raise FileNotFoundError("Run the L09 or L01 price loader first")
     panel = pd.concat(frames, ignore_index=True)
     panel = panel.sort_values(["series", "date"])
     return panel
